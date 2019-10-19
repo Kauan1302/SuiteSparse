@@ -19,7 +19,7 @@ function p = cs_amd (A,order)						    %#ok
 %
 %   See also AMD, COLAMD, SYMAMD.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_amd mexFunction not found') ;

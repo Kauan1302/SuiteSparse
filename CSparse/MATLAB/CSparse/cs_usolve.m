@@ -15,7 +15,7 @@ function x = cs_usolve (U,b)						    %#ok
 %
 %   See also CS_LSOLVE, CS_LTSOLVE, CS_UTSOLVE, MLDIVIDE.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_usolve mexFunction not found') ;

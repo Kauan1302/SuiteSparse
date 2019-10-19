@@ -13,7 +13,7 @@ function stats = UFweb (matrix, opts)
 %
 %       UFweb (6)
 %       UFweb ('HB/arc130')
-%	stats = UFweb (6)
+%       stats = UFweb (6)
 %
 %   The latter also returns statistics about the matrix or matrix group.
 %   To display the web page for the HB (Harwell-Boeing) group:
@@ -33,7 +33,7 @@ function stats = UFweb (matrix, opts)
 %
 %   See also web, UFget, UFget_defaults.
 
-%   Copyright 2006, Tim Davis, University of Florida.
+%   Copyright 2007, Tim Davis, University of Florida.
 
 params = UFget_defaults ;
 UF_Index = UFget ;

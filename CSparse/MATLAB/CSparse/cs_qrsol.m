@@ -13,9 +13,11 @@ function x = cs_qrsol (A,b,order)					    %#ok
 %       x2 = A\b ;
 %       norm (x1-x2)
 %
+%   For this example, cs_qrsol is about 3 times faster than A\b in MATLAB 7.3.
+%
 %   See also CS_QR, CS_AMD, CS_LUSOL, CS_CHOLSOL, MLDIVIDE.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_qrsol mexFunction not found') ;

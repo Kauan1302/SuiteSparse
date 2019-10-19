@@ -5,7 +5,7 @@ function ex2 (n)
 %   ex2
 % See also: cs_demo
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 if (nargin < 1)
@@ -63,7 +63,7 @@ any (jj-jj)
 
 % method 3: create an n-by-n-by-n 3D mesh for the 2nd difference operator
 tic
-[A keep ii jj xx] = mesh3d1 (n) ;
+[A, keep, ii, jj, xx] = mesh3d1 (n) ;
 ii = ii (keep) ;
 jj = jj (keep) ;
 xx = xx (keep) ;

@@ -1,13 +1,13 @@
-function [C, sym] = get_problem (name, tol)
-% [C, sym] = get_problem(name,tol)
+function [C, sym] = get_problem (prefix, name, tol)
+% [C, sym] = get_problem(prefix, name,tol)
 % read a problem from a file, drop entries with abs value < tol
 % tol defaults to zero if not present
 %
 % Example:
-%    [C, sym] = get_problem ('HB/west0067') ;
+%    [C, sym] = get_problem ('', 'west0067') ;
 % See also: cs_demo
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 fprintf ('\n------------------- Matrix: %s\n', name) ;
@@ -20,11 +20,11 @@ s = find (name == '/') ;
 if (isempty (s))
     s = 0 ;
 end
-f = sprintf ('..%s..%sMatrix%s%s', ...
-    filesep, filesep, filesep, name (s+1:end)) ;
+% f = sprintf ('%s..%s..%sMatrix%s%s', ...
+%    prefix, filesep, filesep, filesep, name (s+1:end)) ;
 
 % load the triplet version of the matrix
-T = load (f) ;
+T = load ([ prefix '/' name(s+1:end) ]) ;
 
 % convert into a sparse matrix and compare with cs_sparse
 A  = sparse    (T (:,1)+1, T (:,2)+1, T (:,3)) ;

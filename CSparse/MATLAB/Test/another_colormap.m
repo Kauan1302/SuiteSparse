@@ -5,7 +5,7 @@ function another_colormap
 %   another_colormap
 % See also: testall
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 
@@ -18,10 +18,10 @@ j = j (48:112, :) ;
 % j (:,3) = j (:,3) .* jj ;
 
 
-white = [1 1 1] ;
-gray = [.5 .5 .5] ;							    %#ok
+% white = [1 1 1] ;
+% gray = [.5 .5 .5] ;							    %#ok
 
-j = [white ; purple ; j ] ;
+% j = [white ; purple ; j ] ;
 disp ('j = ') ;
 disp (j)
 

@@ -5,7 +5,7 @@ function [V,Beta,R] = qr2 (A)
 %   [V,beta,R] = qr2 (A)
 % See also: testall
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 [m n] = size (A) ;

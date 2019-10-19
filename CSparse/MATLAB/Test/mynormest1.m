@@ -5,15 +5,13 @@ function est = mynormest1 (L, U, P, Q)
 %   est = mynormest1 (L, U, P, Q)
 % See also: testall
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 
 n = size (L,1) ;
 est = 0 ;
 S = zeros (n,1) ;
-
-% xx = zeros (n,0) ;
 
 for k = 1:5
 
@@ -32,9 +30,7 @@ for k = 1:5
 
     % x=A\x, but use the existing P*A*Q=L*U factorization
 
-% xx = [xx x] ;
     x = Q * (U \ (L \ (P*x))) ;
-% xx = [xx x] ;
 
     est_old = est ;
     est = sum (abs (x)) ;
@@ -53,21 +49,18 @@ for k = 1:5
     end
 
     if (any (S ~= signum (x)))
-	S'		    %#ok
-	signum(x)'	    %#ok
+	S'								    %#ok
+	signum(x)'							    %#ok
 	error ('Hey!') ;
     end
 
-    if k > 1 && (est <= est_old || unchanged)
+    if k > 1 & (est <= est_old | unchanged)				    %#ok
 	break ;
     end
     x = S ;
 
-
     % x=A'\x, but use the existing P*A*Q=L*U factorization
-% xx = [xx S] ;
     x = P' * (L' \ (U' \ (Q'*x))) ;
-% xx = [xx x] ;
 
     if k > 1
 	jnew = find (abs (x) == max (abs (x))) ;
@@ -78,16 +71,12 @@ for k = 1:5
 
 end
 
-% fprintf ('    est %g\n', est) ;
-
 for k = 1:n
     x (k) = power (-1, k+1) * (1 + ((k-1)/(n-1))) ;
 end
-% x=A\x, but use the existing P*A*Q=L*U factorization
 
-% xx = [xx x] ;
+% x=A\x, but use the existing P*A*Q=L*U factorization
 x = Q * (U \ (L \ (P*x))) ;
-% xx = [xx x] ;
 
 est_new = 2 * sum (abs (x)) / (3 * n) ;
 if (est_new > est)

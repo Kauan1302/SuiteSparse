@@ -5,7 +5,7 @@ function demo3 (C, sym, name)
 %   demo3 (C, 1, 'name of system')
 % See also: cs_demo
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 
@@ -15,7 +15,7 @@ title (name, 'FontSize', 16, 'Interpreter', 'none') ;
 drawnow
 
 [m n] = size (C) ;
-if (m ~= n || ~sym)
+if (m ~= n | ~sym)							    %#ok
     return ;
 end
 
@@ -45,7 +45,7 @@ print_resid (C, x, b) ;
 k = fix (n/2) ;
 w = L(k,k) * sprand (L (:,k)) ;
 
-parent = cs_etree (C) ;
+parent = cs_etree (C (p,p)) ;
 
 tic ;
 L2 = cs_updown (L, w, parent, '+') ;
@@ -73,24 +73,24 @@ fprintf ('update:   time: %8.2f (incl solve) ', t1+t) ;
 print_resid (E, x, b) ;
 
 tic
-[L,p] = cs_chol (E) ;
-x = b (p) ;
+[L,p2] = cs_chol (E) ;
+x = b (p2) ;
 x = cs_lsolve (L,x) ;
 x = cs_ltsolve (L,x) ;
-x (p) = x ;
+x (p2) = x ;
 t = toc ;
 fprintf ('rechol:   time: %8.2f (incl solve) ', t) ;
 print_resid (E, x, b) ;
 
 tic ;
-L = cs_updown (L2, w, parent, '-') ;
+L3 = cs_updown (L2, w, parent, '-') ;
 t1 = toc ;
 fprintf ('downdate: time: %8.2f\n', t1) ;
 
 tic ;
 x = b (p) ;
-x = cs_lsolve (L,x) ;
-x = cs_ltsolve (L,x) ;
+x = cs_lsolve (L3,x) ;
+x = cs_ltsolve (L3,x) ;
 x (p) = x ;
 t = toc ;
 fprintf ('downdate: time: %8.2f (incl solve) ', t1+t) ;

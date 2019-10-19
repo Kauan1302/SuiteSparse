@@ -13,7 +13,7 @@ function params = UFget_defaults
 %
 %   See also UFget.
 
-%   Copyright 2006, Tim Davis, University of Florida.
+%   Copyright 2007, Tim Davis, University of Florida.
 
 %-------------------------------------------------------------------------------
 % location of the UF sparse matrix collection

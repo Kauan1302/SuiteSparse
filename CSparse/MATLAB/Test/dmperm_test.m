@@ -5,7 +5,7 @@ function dmperm_test
 %   dmperm_test
 % See also: testall
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 index = UFget ;
@@ -95,13 +95,15 @@ for k = 1:length(f)
     mempty = full (sum (sum (spones (C)) == 0)) ;
 
     fprintf ('[m %d:%d n %d:%d (%d)]:\n', m, mempty, n, nempty, sprnk) ;
-    fprintf ('    A: t1 %10.6f (%6d)   C: t2 %10.6f (%6d) new\n', t1, k1, t2, k2) ;
-    fprintf ('    A: t3 %10.6f (%6d)   C: t4 %10.6f (%6d) orig\n', t3, k3, t4, k4) ;
+    fprintf ('    A: t1 %10.6f (%6d)   C: t2 %10.6f (%6d) new\n', ...
+	t1, k1, t2, k2) ;
+    fprintf ('    A: t3 %10.6f (%6d)   C: t4 %10.6f (%6d) orig\n', ...
+	t3, k3, t4, k4) ;
 
-    if (s1 ~= sprnk || s2 ~= sprnk)
-	s1							    %#ok
-	s2							    %#ok
-	sprnk							    %#ok
+    if (s1 ~= sprnk | s2 ~= sprnk)					    %#ok
+	s1								    %#ok
+	s2								    %#ok
+	sprnk								    %#ok
 	error ('!') ;
     end
 
@@ -117,8 +119,8 @@ for k = 1:length(f)
 
     clear A C
 
-    semilogy (ss(1:k) ./ nn(1:k), tt1(1:k) ./ tt3(1:k), 'o', [0 1], [1 1], 'r-') ;
+    semilogy (ss(1:k) ./ nn(1:k), tt1(1:k) ./ tt3(1:k), 'o', ...
+	[0 1], [1 1], 'r-') ;
     drawnow
-    % pause
 
 end

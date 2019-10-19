@@ -6,11 +6,11 @@ function [s, t, tobj] = cs_must_compile (srcdir, f, suffix, obj, hfile, force)
 %        none, not meant for end users.
 %   See also: CS_MAKE.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 dobj = dir ([f obj]) ;
-if (force || isempty (dobj))
+if (force | isempty (dobj))						    %#ok
     s = 1 ;
     t = Inf ;
     tobj = -1 ;
@@ -21,5 +21,3 @@ dh = dir (hfile) ;
 t = max (datenum (dsrc.date), datenum (dh.date)) ;
 tobj = datenum (dobj.date) ;
 s = (tobj < t) ;
-end
-

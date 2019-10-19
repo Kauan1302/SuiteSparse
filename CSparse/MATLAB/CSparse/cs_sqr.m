@@ -19,7 +19,7 @@ function [vnz,rnz,parent,c,leftmost,p,q] = cs_sqr (A)			    %#ok
 %
 %   See also CS_AMD, CS_QR.
 %
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_sqr mexFunction not found') ;

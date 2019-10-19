@@ -5,7 +5,7 @@ function Problem = UFget (matrix, UF_Index)
 %   specified as either a number (1 to the # of matrices in the collection) or
 %   as a string (the name of the matrix).  With no input parameters, index=UFget
 %   returns an index of matrices in the collection.  A local copy of the matrix
-%   is saved (be aware that as of Nov 2006 the entire collection is over 8GB
+%   is saved (be aware that as of May 2007 the entire collection is over 8GB
 %   in size).  If no input or output arguments are provided, the index is
 %   printed.  With a 2nd parameter (Problem = UFget (matrix, index)), the index
 %   file is not loaded.  This is faster if you are loading lots of matrices.
@@ -19,7 +19,7 @@ function Problem = UFget (matrix, UF_Index)
 %
 %   See also UFgrep, UFweb, UFget_example, UFget_defaults, urlwrite.
 
-%   Copyright 2006, Tim Davis, University of Florida.
+%   Copyright 2007, Tim Davis, University of Florida.
 
 %-------------------------------------------------------------------------------
 % get the parameter settings

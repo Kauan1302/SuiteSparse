@@ -7,7 +7,7 @@ function [H,R] = myqr (A)
 %   [H,R] = myqr (A)
 % See also: testall
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 
@@ -23,7 +23,7 @@ for k = 1:n
     x = A (:,k) ;
     for i = 1:k-1
 	v = H(((i+1):m),i) ;
-	v = [1 ; v] ;
+	v = [1 ; v] ;							    %#ok
 	beta = H (i,i) ;
 	% n1 = norm (x (i:m)) ;
 	x (i:m) = happly (v, beta, x (i:m)) ;

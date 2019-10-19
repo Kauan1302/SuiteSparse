@@ -1,7 +1,7 @@
 function [p,q,r,s,cc,rr] = cs_dmperm (A,seed)				    %#ok
 %CS_DMPERM maximum matching or Dulmage-Mendelsohn permutation.
 %   p = cs_dmperm(A) finds a maximum matching p such that p(j) = i if column j
-%   is matched to row i, or -1 if column j is unmatched.  If A is square and
+%   is matched to row i, or 0 if column j is unmatched.  If A is square and
 %   full structural rank, p is a row permutation and A(p,:) has a zero-free
 %   diagonal.  The structural rank of A is sprank(A) = sum(p>0).
 %
@@ -18,10 +18,10 @@ function [p,q,r,s,cc,rr] = cs_dmperm (A,seed)				    %#ok
 %   A11 are the unmatched columns, and the rows of A44 are the unmatched rows.
 %   Any of these blocks can be empty.  In the "coarse" decomposition, the
 %   (i,j)th block is C(rr(i):rr(i+1)-1,cc(j):cc(j+1)-1).  In terms of a linear
-%   system, [A11 A12] is the underdeterimined part of the system (it is always
+%   system, [A11 A12] is the underdetermined part of the system (it is always
 %   rectangular and with more columns and rows, or 0-by-0), A23 is the well-
-%   deterimined part of the system (it is always square), and [A34 ; A44] is
-%   the over-deterimined part of the system (it is always rectangular with more
+%   determined part of the system (it is always square), and [A34 ; A44] is
+%   the over-determined part of the system (it is always rectangular with more
 %   rows than columns, or 0-by-0).
 %
 %   The structural rank of A is sprank(A) = rr(4)-1, which is an upper bound on
@@ -58,7 +58,7 @@ function [p,q,r,s,cc,rr] = cs_dmperm (A,seed)				    %#ok
 %
 %   See also CS_DMSPY, CS_DMSOL, DMPERM, SPRANK, CS_RANDPERM, RAND
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_dmperm mexFunction not found') ;

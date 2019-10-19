@@ -4,7 +4,7 @@ function R = qr_givens_full (A)
 %   R = qr_givens_full (A)
 % See also: cs_demo
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 [m n] = size (A) ;

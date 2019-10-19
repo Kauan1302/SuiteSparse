@@ -10,7 +10,7 @@ function C = cs_multiply (A,B)						    %#ok
 %
 %   See also CS_GAXPY, CS_ADD, MTIMES.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_mult mexFunction not found') ;

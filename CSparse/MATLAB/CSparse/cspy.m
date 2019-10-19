@@ -17,7 +17,7 @@ function [s,M,H] = cspy (A,res)
 %
 %   See also CS_DMSPY, SPY.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 if nargin < 2
@@ -41,12 +41,12 @@ if (nargin == 0)
 end
 
 % convert complex, integers, and strings to real double
-if (~isreal (A) || ~isa (A, 'double') || ~issparse (A))
+if (~isreal (A) | ~isa (A, 'double') | ~issparse (A))			    %#ok
     A = sparse (abs (double (A))) ;
 end
 
 [m1 n1] = size (A) ;
-if (m1 == 0 || n1 == 0)
+if (m1 == 0 | n1 == 0)							    %#ok
     A (1,1) = 0 ;
 end
 [m1 n1] = size (A) ;

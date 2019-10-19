@@ -5,11 +5,11 @@ function list = UFgrep (expression, index)
 % is returned as a list of integer id's.
 %
 % Example:
-%   UFgrep ('HB') ;	    % all matrices in the HB group
-%   UFgrep ('\<B*') ;	    % all matrices in groups starting with the letter B
-%   UFgrep ('bp') ;	    % all bp matrices (in the HB group)
-%   UFgrep ('[0-9]') ;	    % all matrices with a digit in their name
-%   UFgrep ('c-') ;	    % all c-* optimization matrices (in 2 groups)
+%   UFgrep ('HB') ;         % all matrices in the HB group
+%   UFgrep ('\<B*') ;       % all matrices in groups starting with the letter B
+%   UFgrep ('bp') ;         % all bp matrices (in the HB group)
+%   UFgrep ('[0-9]') ;      % all matrices with a digit in their name
+%   UFgrep ('c-') ;         % all c-* optimization matrices (in 2 groups)
 %
 % An optional 2nd input argument is the UF index, which is a little faster if
 % UFgrep is used multiple times.  With no input arguments, all Problems are
@@ -20,7 +20,7 @@ function list = UFgrep (expression, index)
 %
 % See also regexp, UFget.
 
-% Copyright 2006, Timothy A. Davis
+% Copyright 2007, Timothy A. Davis
 
 if (nargin < 2)
     index = UFget ;

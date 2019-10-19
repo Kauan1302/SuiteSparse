@@ -20,7 +20,7 @@ function L = cs_updown (L, c, parent, sigma)				    %#ok
 %
 %   See also CS_ETREE, CS_CHOL, ETREE, CHOLUPDATE, CHOL.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_updown mexFunction not found') ;

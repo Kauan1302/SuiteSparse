@@ -11,7 +11,7 @@ function [s,a,b] = cs_nsep (A)
 %
 %   See also CS_SEP, CS_ESEP, CS_ND.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 [a b] = cs_esep (A) ;

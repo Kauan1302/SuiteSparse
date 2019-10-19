@@ -23,7 +23,7 @@ function [L,U,p,q] = cs_lu (A,tol)					    %#ok
 %
 %   See also CS_AMD, LU, UMFPACK, AMD, COLAMD.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_lu mexFunction not found') ;

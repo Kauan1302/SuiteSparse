@@ -4,7 +4,7 @@ function Q = cs_q1 (V, Beta, p)
 %   Q = cs_q1 (V, beta, p)
 % See also: testall
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 [m n] = size (V) ;

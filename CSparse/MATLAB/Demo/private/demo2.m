@@ -5,7 +5,7 @@ function demo2 (C, sym, name)
 %   demo2 (C, 1, 'name of system')
 % See also: cs_demo
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 clf
@@ -62,7 +62,7 @@ drawnow
 
 % continue with the MATLAB equivalent of the C cs_demo2 program
 for order = [0 3]
-    if (order == 0 && m > 1000)
+    if (order == 0 & m > 1000)						    %#ok
 	continue ;
     end
     fprintf ('QR    ') ;
@@ -79,7 +79,7 @@ if (m ~= n)
 end
 
 for order = 0:3
-    if (order == 0 && m > 1000)
+    if (order == 0 & m > 1000)						    %#ok
 	continue ;
     end
     fprintf ('LU    ') ;
@@ -96,7 +96,7 @@ if (sym == 0)
 end
 
 for order = 0:1
-    if (order == 0 && m > 1000)
+    if (order == 0 & m > 1000)						    %#ok
 	continue ;
     end
     fprintf ('Chol  ') ;

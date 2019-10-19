@@ -4,7 +4,7 @@ function cspy_test
 %   cspy_test
 % See also: testall
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 index = UFget ;
@@ -35,7 +35,7 @@ for i = f
     end
 
     [m n] = size (A) ;
-    if (m == n && nnz (diag (A)) == n)
+    if (m == n & nnz (diag (A)) == n)					    %#ok
 	p = cs_dmperm (A) ;
 	if (any (p ~= 1:n))
 	    error ('!') ;
@@ -44,15 +44,7 @@ for i = f
 	if (any (p ~= q))
 	    error ('not sym!') ;
 	end
-%	nb = length (r)-1 ;
-%	if (nb == 1)
-%	    if (any (p ~= 1:n))
-%		error ('not I!') ;
-%	    end
-%	end
     end
 
     drawnow
-    % pause % (1) ;
-
 end

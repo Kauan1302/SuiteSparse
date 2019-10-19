@@ -6,7 +6,7 @@ function [group name id] = UFget_lookup (matrix, UF_Index)
 %
 %   See also UFget.
 
-%   Copyright 2006, Tim Davis, University of Florida.
+%   Copyright 2007, Tim Davis, University of Florida.
 
 if (isnumeric (matrix))
 
@@ -16,7 +16,7 @@ if (isnumeric (matrix))
 
     % if the index is less than one or bigger than the length of the array,
     % then no particular matrix is accessed
-    if (id > length (UF_Index.nrows) || id < 1)
+    if (id > length (UF_Index.nrows) | id < 1)				    %#ok
 	id = 0 ;
 	group = '' ;
 	name = '' ;

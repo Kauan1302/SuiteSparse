@@ -5,7 +5,7 @@ function check_if_same (p1,p2)
 %   check_if_same (1:5, 2:6)
 % See also: testall
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
     if (isempty (p1))

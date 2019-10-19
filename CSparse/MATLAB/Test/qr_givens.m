@@ -4,7 +4,7 @@ function R = qr_givens (A)
 %   R = qr_givens (A)
 % See also: cs_demo
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 [m n] = size (A) ;
@@ -15,7 +15,7 @@ for i = 2:m
     if (isempty (k))
 	continue ;
     end
-    while (k > 0 && k <= min (i-1,n))
+    while (k > 0 & k <= min (i-1,n))					    %#ok
 	A ([k i],k:n) = givens2 (A(k,k), A(i,k)) * A ([k i],k:n) ;
 	A (i,k) = 0 ;
 	k = parent (k) ;

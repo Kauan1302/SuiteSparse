@@ -4,7 +4,7 @@ function [L,U] = lu_rightr (A)
 %   [L,U] = lu_rightr (A)
 % See also: cs_demo
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 n = size (A,1) ;

@@ -13,7 +13,7 @@ function [L,p] = cs_chol (A,drop)					    %#ok
 %
 %   See also CS_AMD, CS_UPDOWN, CHOL, AMD, SYMAMD.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_chol mexFunction not found') ;

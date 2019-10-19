@@ -5,7 +5,7 @@ function test_qr
 %   test_qr
 % See also: testall
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 index = UFget ;
@@ -13,6 +13,7 @@ index = UFget ;
 
 % f = 276 
 % f = 706
+f = f (1:100) ;
 
 for i = f 
 
@@ -25,13 +26,13 @@ for i = f
 	A = A' ;
     end
     [m n] = size (A) ;
-    if (sprank (A) < n || ~isreal (A))
+    if (sprank (A) < n | ~isreal (A))					    %#ok
 	continue ;
     end
 
     [V,beta,p,R1,q] = cs_qr(A) ;
     A = A (p,q) ;
-    parent = etree (A, 'col') ;						%#ok
+    parent = etree (A, 'col') ;						    %#ok
 
     R0 = qr (A) ;
     R2 = qr_givens (full (A)) ;
@@ -48,8 +49,7 @@ for i = f
     e3 = norm (A'*A-R3'*R3,1) / norm (A,1) ;
     fprintf ('error %6.2e %6.2e %6.2e %6.2e\n', e0, e1, e2, e3) ;
     drawnow
-    if (e1 > e0*1e3 || e2 > e0*1e3)
+    if (e1 > e0*1e3 | e2 > e0*1e3)					    %#ok
 	pause
     end
-    pause
 end

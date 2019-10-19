@@ -13,7 +13,7 @@ function [parent, post] = cs_etree (A, mode)				    %#ok
 %
 %   See also ETREE, TREEPLOT.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_etree mexFunction not found') ;

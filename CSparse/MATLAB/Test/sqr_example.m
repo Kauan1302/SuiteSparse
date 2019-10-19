@@ -4,7 +4,7 @@ function sqr_example
 %   sqr_example
 % See also: testall
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 Prob = UFget (706) ;

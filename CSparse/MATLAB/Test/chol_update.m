@@ -4,7 +4,7 @@ function [L, w] = chol_update (L, w)
 %   [L, w] = chol_update (L, w)
 % See also: cs_demo
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 beta = 1 ;

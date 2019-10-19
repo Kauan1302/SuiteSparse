@@ -2,6 +2,11 @@ function drawboxes (nb, e, r, s)
 %DRAWBOXES: helper function for cs_dmpsy and ccspy
 % Example:
 %   drawboxes (nb, e, r, s)
+%   See also drawbox, plot
+
+%   Copyright 2006-2007, Timothy A. Davis.
+%   http://www.cise.ufl.edu/research/sparse
+
 if (nb > 1)
     if (e == 1)
 	r1 = r (1:nb) - .5 ;

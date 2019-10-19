@@ -15,7 +15,7 @@ function X = cs_qleft (V, Beta, p, Y)
 %      
 %   See also CS_QR, CS_QRIGHT.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 [m2 n] = size (V) ;

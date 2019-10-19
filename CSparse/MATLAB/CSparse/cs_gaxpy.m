@@ -9,7 +9,7 @@ function z = cs_gaxpy (A,x,y)						    %#ok
 %       
 %   See also PLUS, MTIMES.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 error ('cs_gaxpy mexFunction not found') ;

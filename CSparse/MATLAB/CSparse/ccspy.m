@@ -2,17 +2,17 @@ function [p, q, r, s] = ccspy (A, bipartite, res)
 %CCSPY plot the connected components of a matrix.
 %
 %   Example:
-%	[p, q, r, s] = ccspy (A, bipartite, res)
+%       [p, q, r, s] = ccspy (A, bipartite, res)
 %
 %   If A is square, [p,q,r,s] = ccspy(A) finds a permutation p so that A(p,q)
 %   is permuted into block upper triangular form.  In this case, r=s, p=q and
-%   the kth diagonal block is given by A (t,t) where t = r(k):r(k)+1. 
+%   the kth diagonal block is given by A (t,t) where t = r(k):r(k+1)-1. 
 %   The diagonal of A is ignored.
 %
 %   If A is not square (or for [p,q,r,s] = ccspy(A,1)), then the connected
 %   components of the bipartite graph of A are found.  A(p,q) is permuted into
 %   block diagonal form, where the diagonal blocks are rectangular.  The kth
-%   block is given by A(r(k):r(k)+1,s(k):s(k)+1).  A can be rectangular.
+%   block is given by A(r(k):r(k+1)-1,s(k):s(k+1)-1).  A can be rectangular.
 %
 %   It then plots the result via cspy, drawing a greenbox around each component.
 %   A 3rd input argument (res) controls the resolution (see cspy for a
@@ -20,7 +20,7 @@ function [p, q, r, s] = ccspy (A, bipartite, res)
 %
 %   See also CSPY, CS_DMPERM, DMPERM, CS_SCC, CS_SCC2, CS_DMSPY.
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 if (~issparse (A))
@@ -30,7 +30,10 @@ end
 if (nargin < 3)
     res = 256 ;
 end
-if (nargin < 2 || isempty (bipartite))
+if (nargin < 2)
+    bipartite = [ ] ;
+end
+if (isempty (bipartite))
     bipartite = (m ~= n) ;
 end
 

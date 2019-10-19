@@ -3,8 +3,12 @@ function drawbox (r1,r2,c1,c2,color,w,e)
 %   Used by cspy, cs_dmspy, and ccspy.
 %   Example:
 %       drawbox (r1,r2,c1,c2,color,w,e)
+%   See also drawboxes, plot
 
-if (r1 == r2 || c1 == c2)
+%   Copyright 2006-2007, Timothy A. Davis.
+%   http://www.cise.ufl.edu/research/sparse
+
+if (r1 == r2 | c1 == c2)						    %#ok
     return
 end
 
@@ -20,6 +24,6 @@ else
     c2 = ceil ((c2 - 1) / e) + .5 ;
 end
 
-if (c2 > c1 || r2 > r1)
+if (c2 > c1 | r2 > r1)							    %#ok
     plot ([c1 c2 c2 c1 c1], [r1 r1 r2 r2 r1], color, 'LineWidth', w) ;
 end

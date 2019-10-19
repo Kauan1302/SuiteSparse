@@ -1,8 +1,9 @@
 UFget:  a MATLAB interface to the UF sparse matrix collection.
 MATLAB 7.0 or later is required.
 
-Date: Dec 6, 2006.
-Copyright 2005-2006, Tim Davis, University of Florida.
+Date: May 31, 2007.
+
+Copyright 2005-2007, Tim Davis, University of Florida.
 Authors: Tim Davis and Erich Mirable.
 Availability: http://www.cise.ufl.edu/research/sparse/mat/UFget
 

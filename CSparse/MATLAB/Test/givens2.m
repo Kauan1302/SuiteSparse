@@ -4,7 +4,7 @@ function g = givens2(a,b)
 %   g = givens2(a,b)
 % See also: cs_demo
 
-%   Copyright 2006, Timothy A. Davis.
+%   Copyright 2006-2007, Timothy A. Davis.
 %   http://www.cise.ufl.edu/research/sparse
 
 if (b == 0)
