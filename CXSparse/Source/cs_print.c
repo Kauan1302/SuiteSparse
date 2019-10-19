@@ -1,5 +1,5 @@
 #include "cs.h"
-/* print a sparse matrix */
+/* print a sparse matrix; use %g for integers to avoid differences with CS_INT */
 CS_INT cs_print (const cs *A, CS_INT brief)
 {
     CS_INT p, j, m, n, nzmax, nz, *Ap, *Ai ;
@@ -11,18 +11,20 @@ CS_INT cs_print (const cs *A, CS_INT brief)
         CS_SUBSUB, CS_DATE, CS_COPYRIGHT) ;
     if (nz < 0)
     {
-        printf (""CS_ID"-by-"CS_ID", nzmax: "CS_ID" nnz: "CS_ID", 1-norm: %g\n", m, n, nzmax,
-                Ap [n], cs_norm (A)) ;
+        printf ("%g-by-%g, nzmax: %g nnz: %g, 1-norm: %g\n", (double) m,
+            (double) n, (double) nzmax, (double) (Ap [n]), cs_norm (A)) ;
         for (j = 0 ; j < n ; j++)
         {
-            printf ("    col "CS_ID" : locations "CS_ID" to "CS_ID"\n", j, Ap [j], Ap [j+1]-1);
+            printf ("    col %g : locations %g to %g\n", (double) j, 
+                (double) (Ap [j]), (double) (Ap [j+1]-1)) ;
             for (p = Ap [j] ; p < Ap [j+1] ; p++)
             {
+                printf ("      %g : ", (double) (Ai [p])) ;
 #ifdef CS_COMPLEX
-                printf ("      "CS_ID" : (%g, %g)\n", Ai [p], 
-		    Ax ? CS_REAL (Ax [p]) : 1, Ax ? CS_IMAG (Ax [p]) : 0) ;
+                printf ("(%g, %g)\n",
+                    Ax ? CS_REAL (Ax [p]) : 1, Ax ? CS_IMAG (Ax [p]) : 0) ;
 #else
-                printf ("      "CS_ID" : %g\n", Ai [p], Ax ? Ax [p] : 1) ;
+                printf ("%g\n", Ax ? Ax [p] : 1) ;
 #endif
                 if (brief && p > 20) { printf ("  ...\n") ; return (1) ; }
             }
@@ -30,14 +32,17 @@ CS_INT cs_print (const cs *A, CS_INT brief)
     }
     else
     {
-        printf ("triplet: "CS_ID"-by-"CS_ID", nzmax: "CS_ID" nnz: "CS_ID"\n", m, n, nzmax, nz) ;
+        printf ("triplet: %g-by-%g, nzmax: %g nnz: %g\n", (double) m,
+            (double) n, (double) nzmax, (double) nz) ;
         for (p = 0 ; p < nz ; p++)
         {
+
+            printf ("    %g %g : ", (double) (Ai [p]), (double) (Ap [p])) ;
 #ifdef CS_COMPLEX
-            printf ("    "CS_ID" "CS_ID" : (%g, %g)\n", Ai [p], Ap [p], 
-		    Ax ? CS_REAL (Ax [p]) : 1, Ax ? CS_IMAG (Ax [p]) : 0) ;
+            printf ("(%g, %g)\n",
+                Ax ? CS_REAL (Ax [p]) : 1, Ax ? CS_IMAG (Ax [p]) : 0) ;
 #else
-            printf ("    "CS_ID" "CS_ID" : %g\n", Ai [p], Ap [p], Ax ? Ax [p] : 1) ;
+            printf ("%g\n", Ax ? Ax [p] : 1) ;
 #endif
             if (brief && p > 20) { printf ("  ...\n") ; return (1) ; }
         }
