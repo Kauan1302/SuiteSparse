@@ -1,4 +1,10 @@
-# CSparse Makefile
+# CXSparse Makefile
+
+VERSION = 2.2.4
+
+default: C
+
+include ../UFconfig/UFconfig.mk
 
 C:
 	( cd Lib ; $(MAKE) )
@@ -28,3 +34,15 @@ purge:
 	( cd MATLAB ; $(MAKE) purge )
 
 distclean: purge
+
+# install CSparse
+install:
+	$(CP) Lib/libcxsparse.a $(INSTALL_LIB)/libcxsparse.$(VERSION).a
+	( cd $(INSTALL_LIB) ; ln -s libcxsparse.$(VERSION).a libcxsparse.a )
+	$(CP) Include/cs.h $(INSTALL_INCLUDE)
+
+# uninstall CSparse
+uninstall:
+	$(RM) $(INSTALL_LIB)/libcxsparse.a
+	$(RM) $(INSTALL_INCLUDE)/cs.h
+
