@@ -38,7 +38,7 @@ double int Syntax:
     int status ;
     char *buffer ;
     void *Symbolic ;
-    status = umfpack_di_load_symbolic (&Symbolic, buffer) ;
+    status = umfpack_di_deserialize_symbolic (&Symbolic, buffer) ;
 
 double SuiteSparse_long Syntax:
 
@@ -46,7 +46,7 @@ double SuiteSparse_long Syntax:
     SuiteSparse_long status ;
     char *buffer ;
     void *Symbolic ;
-    status = umfpack_dl_load_symbolic (&Symbolic, buffer) ;
+    status = umfpack_dl_deserialize_symbolic (&Symbolic, buffer) ;
 
 complex int Syntax:
 
@@ -54,7 +54,7 @@ complex int Syntax:
     int status ;
     char *buffer ;
     void *Symbolic ;
-    status = umfpack_zi_load_symbolic (&Symbolic, buffer) ;
+    status = umfpack_zi_deserialize_symbolic (&Symbolic, buffer) ;
 
 complex SuiteSparse_long Syntax:
 
@@ -62,7 +62,7 @@ complex SuiteSparse_long Syntax:
     SuiteSparse_long status ;
     char *buffer ;
     void *Symbolic ;
-    status = umfpack_zl_load_symbolic (&Symbolic, buffer) ;
+    status = umfpack_zl_deserialize_symbolic (&Symbolic, buffer) ;
 
 Purpose:
 
