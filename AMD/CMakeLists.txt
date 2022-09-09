@@ -208,6 +208,6 @@ if ( DEMO )
 
 else ( )
 
-    message ( STATUS "Skipping the demos in GraphBLAS/Demo" )
+    message ( STATUS "Skipping the demos in AMD/Demo" )
 
 endif ( )
