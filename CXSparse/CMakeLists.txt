@@ -9,18 +9,7 @@
 # get the version
 #-------------------------------------------------------------------------------
 
-# cmake 3.17 is required
-cmake_minimum_required ( VERSION 3.17 )
-
-cmake_policy ( SET CMP0042 NEW )
-cmake_policy ( SET CMP0048 NEW )
-set ( CMAKE_MACOSX_RPATH TRUE )
-
-set ( CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH}
-    ${CMAKE_SOURCE_DIR}/cmake_modules
-    ${CMAKE_SOURCE_DIR}/../cmake_modules
-    ${CMAKE_SOURCE_DIR}/../SuiteSparse/cmake_modules
-    )
+cmake_minimum_required ( VERSION 3.19 )
 
 set ( CXSPARSE_DATE "Sept FIXME, 2022" )
 set ( CXSPARSE_VERSION_MAJOR 4 )
@@ -32,12 +21,25 @@ message ( STATUS "Building CXSparse version: v"
     ${CXSPARSE_VERSION_MINOR}.
     ${CXSPARSE_VERSION_SUB} " (" ${CXSPARSE_DATE} ")" )
 
+#-------------------------------------------------------------------------------
+# SuiteSparse policies
+#-------------------------------------------------------------------------------
+
+set ( CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH}
+    ${CMAKE_SOURCE_DIR}/cmake_modules
+    ${CMAKE_SOURCE_DIR}/../cmake_modules
+    ${CMAKE_SOURCE_DIR}/../SuiteSparse/cmake_modules
+    )
+
+include ( SuiteSparsePolicy )
+
+#-------------------------------------------------------------------------------
+# define the project
+#-------------------------------------------------------------------------------
+
 project ( cxsparse
     VERSION "${CXSPARSE_VERSION_MAJOR}.${CXSPARSE_VERSION_MINOR}.${CXSPARSE_VERSION_SUB}"
     LANGUAGES C ) # <-- add CXX here for packages that use C++
-
-message ( STATUS "CXSparse project: " ${PROJECT_SOURCE_DIR} )
-message ( STATUS "CXSparse build:   " ${CMAKE_BINARY_DIR} )
 
 #-------------------------------------------------------------------------------
 # find library dependencies
@@ -47,27 +49,14 @@ find_package ( OpenMP )
 find_package ( SuiteSparse_config REQUIRED )
 
 #-------------------------------------------------------------------------------
-# determine build type
-#-------------------------------------------------------------------------------
-
-if ( NOT CMAKE_BUILD_TYPE )
-    set ( CMAKE_BUILD_TYPE Release )
-endif ( )
-
-#-------------------------------------------------------------------------------
 # Configure cs.h with version number
 #-------------------------------------------------------------------------------
 
-configure_file (
-    "Config/cs.h.in"
-    "${PROJECT_SOURCE_DIR}/Include/cs.h"
-)
+configure_file ( "Config/cs.h.in" "${PROJECT_SOURCE_DIR}/Include/cs.h" )
 
 #-------------------------------------------------------------------------------
 # report status and set compile flags
 #-------------------------------------------------------------------------------
-
-message ( STATUS "CMAKE build type:        " ${CMAKE_BUILD_TYPE} )
 
 if ( ${CMAKE_BUILD_TYPE} STREQUAL "Debug" )
     message ( STATUS "CMAKE C Flags debug:     " ${CMAKE_C_FLAGS_DEBUG} )
@@ -85,7 +74,6 @@ message ( STATUS "CMAKE C compiler:        " ${CMAKE_C_COMPILER_ID} )
 # include directories
 #-------------------------------------------------------------------------------
 
-set ( CMAKE_INCLUDE_CURRENT_DIR ON )
 include_directories ( Source Include ${SUITESPARSE_CONFIG_INCLUDE_DIR} )
 
 #-------------------------------------------------------------------------------
@@ -126,45 +114,33 @@ if ( NOT "${CMAKE_C_COMPILER_ID}" STREQUAL "MSVC" )
 endif ( )
 
 #-------------------------------------------------------------------------------
-# CXSparse installation location
+# installation location
 #-------------------------------------------------------------------------------
 
 # use "cmake -DLOCAL=1" to install only in SuiteSparse/lib and
 # SuiteSparse/include.  
 
 if ( NOT LOCAL )
-
     # install in /usr/local/lib and /usr/local/include.
     # requires "sudo make install"
     message ( STATUS "Installation will be system-wide (requires 'sudo make install')" )
-    include ( GNUInstallDirs )
-
     install ( TARGETS cxsparse
         LIBRARY       DESTINATION ${CMAKE_INSTALL_LIBDIR}
         PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} )
-
     install ( TARGETS cxsparse_static
         ARCHIVE       DESTINATION ${CMAKE_INSTALL_LIBDIR} )
-
-else ( )
-
-    message ( STATUS "Installation in ../lib and ../include only," )
-    message ( STATUS "  with 'make install'. No 'sudo' required." )
-
 endif ( )
 
-if ( ( EXISTS ${CMAKE_SOURCE_DIR}/../lib ) AND
-     ( EXISTS ${CMAKE_SOURCE_DIR}/../include ))
-
+if ( INSIDE_SUITESPARSE )
     # also install in SuiteSparse/lib and SuiteSparse/include;
     # does not require "sudo make install", just "make install"
+    message ( STATUS "Installation in ../lib and ../include only," )
+    message ( STATUS "  with 'make install'. No 'sudo' required." )
     install ( TARGETS cxsparse
-        LIBRARY       DESTINATION ${CMAKE_SOURCE_DIR}/../lib
-        PUBLIC_HEADER DESTINATION ${CMAKE_SOURCE_DIR}/../include )
-
+        LIBRARY       DESTINATION ${LOCAL_LIBDIR}
+        PUBLIC_HEADER DESTINATION ${LOCAL_INCLUDEDIR} )
     install ( TARGETS cxsparse_static
-        ARCHIVE       DESTINATION ${CMAKE_SOURCE_DIR}/../lib )
-
+        ARCHIVE       DESTINATION ${LOCAL_LIBDIR} )
 endif ( )
 
 #-------------------------------------------------------------------------------
