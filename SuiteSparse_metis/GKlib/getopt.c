@@ -339,6 +339,7 @@ static int gk_getopt_internal(int argc, char **argv, char *optstring,
 
   gk_optarg = NULL;
 
+  // Revised for SuiteSparse, to fix misleading indentation:
   if (gk_optind == 0 || !gk_getopt_initialized)
   {
     if (gk_optind == 0)
@@ -671,6 +672,7 @@ static int gk_getopt_internal(int argc, char **argv, char *optstring,
       return 'W';	/* Let the application handle it.   */
     }
 
+    // Revised for SuiteSparse, to fix misleading indentation:
     if (temp[1] == ':') {
       if (temp[2] == ':') {
 	/* This is an option that accepts an argument optionally.  */

@@ -99,7 +99,7 @@ void gk_FreeMatrix(void ***r_matrix, size_t ndim1, size_t ndim2)
 int gk_malloc_init()
 {
 #if 1
-  /* do not create the gkmcore when METIS is incorporated into SuiteSparse. */
+  // Revised for SuiteSparse: do not create gkmcore:
   gkmcore = NULL ;
 #else
   if (gkmcore == NULL)

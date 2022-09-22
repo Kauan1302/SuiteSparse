@@ -15,13 +15,14 @@ revised version is required.
     a result, this file is renamed to suitesparse_metis.h.  Getting the
     unmodified libmetis.so in a Linux distro (likely with 32-bit integers)
     combined with a modified metis.h (with 64-bit integers) breaks things
-    badly.  So the safest thing is to rename this file as suitesparse_metis.h.
+    badly.  So the safest thing is to rename this file as suitesparse_metis.h,
+    and to rename the compiled library as libsuitesparse_metis.so, to ensure
+    the right library is linked.
 
 (3) The files metis-5.1.0/GKlib/GKLib.h and metis-5.1.0/GKlib/memory.c have
-    been modified to disable the signal-handing in METIS when used via the
-    MATLAB interface to METIS in CHOLMOD/MATLAB.  These signals are used when
-    METIS runs out of memory, but they break MATLAB (you will get a segfault).
-    This change is essential if METIS is to be used in MATLAB.
+    been modified to disable the signal-handing in METIS.  METIS runs out of
+    memory, but they break MATLAB (you will get a segfault).  This change is
+    essential if METIS is to be used in MATLAB.
 
 (4) The abs and iabs functions in the original metis-5.1.0/libmetis/parmetis.c
     and metis-5.1.0/libmetis/balance.c give compiler warnings when IDXTYPEWIDTH
@@ -29,7 +30,7 @@ revised version is required.
     just a compiler warning, so the fix is optional.
 
 (5) Minor formatting changes have been made to avoid compiler warnings of
-    misleading indentation (getopt.c, csr.c)
+    misleading indentation (getopt.c, csr.c).
 
 (6) The malloc/calloc/realloc/free functions have been replaced with
     SuiteSparse_config.(malloc/calloc/realloc/free) throughout.  The gkmcore
