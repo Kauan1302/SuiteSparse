@@ -1,5 +1,4 @@
-#include "spqr.hpp"
-
+#include "spqr_cholmod_wrappers.hpp"
 template <> void *spqr_malloc <int64_t> (size_t n, size_t size, cholmod_common *Common)
 {
     return cholmod_l_malloc (n, size, Common) ;
@@ -205,7 +204,6 @@ template <> cholmod_factor *spqr_allocate_factor <int64_t>
     return cholmod_l_allocate_factor (n, Common) ;
 }
 
-
 template <> int spqr_free_factor <int32_t>
 (
     /* ---- in/out --- */
@@ -252,7 +250,6 @@ template <> int spqr_allocate_work <int64_t>
     return cholmod_l_allocate_work (nrow, iworksize, xworksize, Common) ;
 }
 
-
 template <> int spqr_amd <int64_t> 
 (
     cholmod_sparse *A, int64_t *fset, size_t fsize, int64_t *Perm, cholmod_common *Common
@@ -260,7 +257,6 @@ template <> int spqr_amd <int64_t>
 {
     return cholmod_l_amd (A, fset, fsize, Perm, Common) ;
 }
-
 template <> int spqr_amd <int32_t> 
 (
     cholmod_sparse *A, int32_t *fset, size_t fsize, int32_t *Perm, cholmod_common *Common
@@ -335,8 +331,7 @@ cholmod_factor *spqr_analyze_p2 <int64_t>
     return cholmod_l_analyze_p2 (for_whom, A, UserPerm, fset, fsize, Common) ;
 }
 
-template <>
-int spqr_colamd <int32_t>
+template <> int spqr_colamd <int32_t>
 (
     /* ---- input ---- */
     cholmod_sparse *A,	/* matrix to order */
@@ -351,8 +346,7 @@ int spqr_colamd <int32_t>
 {
     return cholmod_colamd (A, fset, fsize, postorder, Perm, Common) ;
 }
-template <>
-int spqr_colamd <int64_t>
+template <> int spqr_colamd <int64_t>
 (
     /* ---- input ---- */
     cholmod_sparse *A,	/* matrix to order */
@@ -382,7 +376,6 @@ template <> int32_t spqr_postorder <int32_t>	/* return # of nodes postordered */
 {
     return cholmod_postorder (Parent, n, Weight_p, Post, Common) ;
 }
-
 template <> int64_t spqr_postorder <int64_t>	/* return # of nodes postordered */
 (
     /* ---- input ---- */
@@ -406,7 +399,6 @@ template <> int64_t spqr_nnz <int64_t>
 {
     return cholmod_l_nnz(A, Common) ;
 }
-
 template <> int64_t spqr_nnz <int32_t>
 (
     cholmod_sparse *A,
