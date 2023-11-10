@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-// CHOLMOD/MatrixOps/t_cholmod_horzcat_worker: horizontal concatenation, C=[A B]
+// CHOLMOD/MatrixOps/t_cholmod_horzcat_worker
 //------------------------------------------------------------------------------
 
 // CHOLMOD/MatrixOps Module.  Copyright (C) 2005-2023, Timothy A. Davis.
