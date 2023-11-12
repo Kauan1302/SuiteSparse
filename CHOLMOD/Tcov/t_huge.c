@@ -17,9 +17,6 @@
 #endif
 
 #undef  ERROR
-#include "cholmod_internal.h"
-
-#undef  ERROR
 #define ERROR(status,message) \
     CHOLMOD(error) (status, __FILE__, __LINE__, message, cm)
 
@@ -120,7 +117,7 @@ void huge ( )
     OK (cm->status == CHOLMOD_TOO_LARGE || cm->status == CHOLMOD_OUT_OF_MEMORY);
 
     CHOLMOD (rowcolcounts) (A, NULL, 0,
-	&junk, &junk, &junk, &junk, &junk, &junk, cm) ;
+        &junk, &junk, &junk, &junk, &junk, &junk, cm) ;
     OK (cm->status == CHOLMOD_TOO_LARGE || cm->status == CHOLMOD_OUT_OF_MEMORY);
 
     C = CHOLMOD (submatrix) (A, &junk, SIZE_MAX/4, &junk, SIZE_MAX/4,
@@ -195,8 +192,8 @@ void huge ( )
     T = CHOLMOD (read_triplet) (f, cm) ;
     if (sizeof (Int) == sizeof (int))
     {
-	NOP (T) ;
-	OK (cm->status != CHOLMOD_OK) ;
+        NOP (T) ;
+        OK (cm->status != CHOLMOD_OK) ;
     }
     CHOLMOD (free_triplet) (&T, cm) ;
     fclose (f) ;

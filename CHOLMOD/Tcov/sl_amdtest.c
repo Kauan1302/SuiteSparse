@@ -1,14 +1,17 @@
 //------------------------------------------------------------------------------
-// CHOLMOD/Tcov/huge_l: int64_t version of huge
+// CHOLMOD/Tcov/sl_amdtest: single/int64_t version of amdtest
 //------------------------------------------------------------------------------
 
-// CHOLMOD/Tcov Module.  Copyright (C) 2005-2022, Timothy A. Davis.
+// CHOLMOD/Tcov Module.  Copyright (C) 2005-2023, Timothy A. Davis.
 // All Rights Reserved.
 // SPDX-License-Identifier: GPL-2.0+
 
 //------------------------------------------------------------------------------
 
+#define SINGLE
 #define CHOLMOD_INT64
-#include "cholmod_internal.h"
-#include "huge.c"
+#define DTYPE CHOLMOD_SINGLE
+
+#define DLONG
+#include "t_amdtest.c"
 

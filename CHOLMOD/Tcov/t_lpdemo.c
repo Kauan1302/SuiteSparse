@@ -47,7 +47,7 @@ static void Lcheck (cholmod_factor *L, Int *rflag)
 
     if (L == NULL)
     {
-	return ;
+        return ;
     }
 
     Lp = L->p ;
@@ -58,13 +58,13 @@ static void Lcheck (cholmod_factor *L, Int *rflag)
 
     for (j = 0 ; j < n ; j++)
     {
-	p = Lp [j] ;
-	pend = p + Lnz [j] ;
-	for (p++ ; p < pend ; p++)
-	{
-	    i = Li [p] ;
-	    OK (IMPLIES (!rflag [i], Lx [p] == 0)) ;
-	}
+        p = Lp [j] ;
+        pend = p + Lnz [j] ;
+        for (p++ ; p < pend ; p++)
+        {
+            i = Li [p] ;
+            OK (IMPLIES (!rflag [i], Lx [p] == 0)) ;
+        }
     }
 }
 
@@ -92,8 +92,8 @@ cholmod_sparse *lp_prune
 
     if (A == NULL)
     {
-	ERROR (CHOLMOD_INVALID, "nothing to prune") ;
-	return (NULL) ;
+        ERROR (CHOLMOD_INVALID, "nothing to prune") ;
+        return (NULL) ;
     }
 
     Ap = A->p ;
@@ -105,12 +105,12 @@ cholmod_sparse *lp_prune
     OK (fsize >= 0) ;
 
     C = CHOLMOD(allocate_sparse) (A->nrow, nf, A->nzmax, A->sorted,
-	    TRUE, 0, CHOLMOD_REAL, cm) ;
+            TRUE, 0, CHOLMOD_REAL, cm) ;
 
     if (C == NULL)
     {
-	ERROR (CHOLMOD_INVALID, "cannot create pruned C") ;
-	return (NULL) ;
+        ERROR (CHOLMOD_INVALID, "cannot create pruned C") ;
+        return (NULL) ;
     }
 
     Cp = C->p ;
@@ -121,18 +121,18 @@ cholmod_sparse *lp_prune
 
     for (kk = 0 ; kk < nf ; kk++)
     {
-	j = (fset == NULL) ? (kk) : (fset [kk]) ;
-	Cp [kk] = nz ;
-	for (p = Ap [j] ; p < Ap [j+1] ; p++)
-	{
-	    i = Ai [p] ;
-	    if (rflag [i])
-	    {
-		Ci [nz] = i ;
-		Cx [nz] = Ax [p] ;
-		nz++ ;
-	    }
-	}
+        j = (fset == NULL) ? (kk) : (fset [kk]) ;
+        Cp [kk] = nz ;
+        for (p = Ap [j] ; p < Ap [j+1] ; p++)
+        {
+            i = Ai [p] ;
+            if (rflag [i])
+            {
+                Ci [nz] = i ;
+                Cx [nz] = Ax [p] ;
+                nz++ ;
+            }
+        }
     }
     Cp [nf] = nz ;
     return (C) ;
@@ -167,8 +167,8 @@ double lp_resid
 
     if (A == NULL)
     {
-	ERROR (CHOLMOD_INVALID, "cannot compute LP resid") ;
-	return (1) ;
+        ERROR (CHOLMOD_INVALID, "cannot compute LP resid") ;
+        return (1) ;
     }
 
     nrow = A->nrow ;
@@ -191,19 +191,19 @@ double lp_resid
     /* R = R + beta*Y, (beta = 1 for dropped rows) */
     if (R != NULL && Y != NULL)
     {
-	Rx = R->x ;
-	Yx = Y->x ;
-	for (i = 0 ; i < nrow ; i++)
-	{
-	    if (rflag [i])
-	    {
-		Rx [i] += beta [0] * Yx [i] ;
-	    }
-	    else
-	    {
-		Rx [i] += Yx [i] ;
-	    }
-	}
+        Rx = R->x ;
+        Yx = Y->x ;
+        for (i = 0 ; i < nrow ; i++)
+        {
+            if (rflag [i])
+            {
+                Rx [i] += beta [0] * Yx [i] ;
+            }
+            else
+            {
+                Rx [i] += Yx [i] ;
+            }
+        }
     }
 
     /* rnorm = norm (R) */
@@ -213,7 +213,7 @@ double lp_resid
     norm = MAX (bnorm, ynorm) ;
     if (norm > 0)
     {
-	rnorm /= norm ;
+        rnorm /= norm ;
     }
 
     CHOLMOD(print_dense) (R, "R, resid", cm) ;
@@ -249,9 +249,9 @@ cholmod_sparse *get_row
 
     if (rflag [i] == 0)
     {
-	S = CHOLMOD(speye) (A->nrow, A->nrow, CHOLMOD_REAL, cm) ;
-	CHOLMOD(print_sparse) (S, "S identity", cm) ;
-	return (S) ;
+        S = CHOLMOD(speye) (A->nrow, A->nrow, CHOLMOD_REAL, cm) ;
+        CHOLMOD(print_sparse) (S, "S identity", cm) ;
+        return (S) ;
     } 
     OK (fsize >= 0) ;
 
@@ -275,7 +275,7 @@ cholmod_sparse *get_row
 
     if (S == NULL)
     {
-	return (NULL) ;
+        return (NULL) ;
     }
 
     /* S (i) += beta */
@@ -285,25 +285,25 @@ cholmod_sparse *get_row
     Sx = S->x ;
     for (p = Sp [0] ; p < Sp [1] ; p++)
     {
-	ii = Si [p] ;
-	if (ii == i)
-	{
-	    found = TRUE ;
-	    Sx [p] += beta [0] ;
-	    break ;
-	}
+        ii = Si [p] ;
+        if (ii == i)
+        {
+            found = TRUE ;
+            Sx [p] += beta [0] ;
+            break ;
+        }
     }
     if (!found)
     {
-	/* oops, row index i is not present in S.  Add it. */
-	CHOLMOD(reallocate_sparse) (S->nzmax+1, S, cm) ;
-	OK (Sp [1] < (Int) (S->nzmax)) ;
-	Si = S->i ;
-	Sx = S->x ;
-	Si [Sp [1]] = i ;
-	Sx [Sp [1]] = beta [0] ;
-	Sp [1]++ ;
-	S->sorted = FALSE ;
+        /* oops, row index i is not present in S.  Add it. */
+        CHOLMOD(reallocate_sparse) (S->nzmax+1, S, cm) ;
+        OK (Sp [1] < (Int) (S->nzmax)) ;
+        Si = S->i ;
+        Sx = S->x ;
+        Si [Sp [1]] = i ;
+        Sx [Sp [1]] = beta [0] ;
+        Sp [1]++ ;
+        S->sorted = FALSE ;
     }
 
     CHOLMOD(print_sparse) (S, "S", cm) ;
@@ -324,9 +324,9 @@ double lpdemo (cholmod_triplet *T)
     cholmod_dense *X, *B, *Y, *DeltaB, *R ;
     cholmod_factor *L ;
     Int *init, *rset, *rnot, *fset, *fnot, *rflag, *P, *Pinv, *Lperm, *fflag,
-	*Sp, *Si, *StaticParent ;
+        *Sp, *Si, *StaticParent ;
     Int i, j, k, nrow, ncol, fsize, cols [MAXCOLS+1], trial, rank, kk, rsize,
-	p, op, ok ;
+        p, op, ok ;
     double beta [2], bk [2], yk [2] ;
 
     /* ---------------------------------------------------------------------- */
@@ -335,21 +335,21 @@ double lpdemo (cholmod_triplet *T)
 
     if (T == NULL || T->ncol == 0)
     {
-	/* nothing to do */
-	return (0) ;
+        /* nothing to do */
+        return (0) ;
     }
 
     if (T->xtype != CHOLMOD_REAL)
     {
-	return (0) ;
+        return (0) ;
     }
 
     A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
 
     if (A == NULL)
     {
-	ERROR (CHOLMOD_INVALID, "cannot continue LP demo") ;
-	return (1) ;
+        ERROR (CHOLMOD_INVALID, "cannot continue LP demo") ;
+        return (1) ;
     }
 
     nrow = A->nrow ;
@@ -365,7 +365,7 @@ double lpdemo (cholmod_triplet *T)
     /* ---------------------------------------------------------------------- */
 
     /* select an initial fset of size nrow */
-    init = prand (ncol) ;					/* RAND */
+    init = prand (ncol) ;                                       /* RAND */
     fset = CHOLMOD(malloc) (ncol, sizeof (Int), cm) ;
     fnot = CHOLMOD(malloc) (ncol, sizeof (Int), cm) ;
     fflag = CHOLMOD(malloc) (ncol, sizeof (Int), cm) ;
@@ -373,18 +373,18 @@ double lpdemo (cholmod_triplet *T)
 
     if (init != NULL && fset != NULL && fflag != NULL)
     {
-	for (k = 0 ; k < fsize ; k++)
-	{
-	    j = init [k] ;
-	    fset [k] = j ;
-	    fflag [j] = 1 ;
-	}
-	for ( ; k < ncol ; k++)
-	{
-	    j = init [k] ;
-	    fnot [k-fsize] = j ;
-	    fflag [j] = 0 ;
-	}
+        for (k = 0 ; k < fsize ; k++)
+        {
+            j = init [k] ;
+            fset [k] = j ;
+            fflag [j] = 1 ;
+        }
+        for ( ; k < ncol ; k++)
+        {
+            j = init [k] ;
+            fnot [k-fsize] = j ;
+            fflag [j] = 0 ;
+        }
     }
 
     CHOLMOD(free) (ncol, sizeof (Int), init, cm) ;
@@ -397,11 +397,11 @@ double lpdemo (cholmod_triplet *T)
 
     if (rset != NULL && rflag != NULL)
     {
-	for (i = 0 ; i < nrow ; i++)
-	{
-	    rflag [i] = 1 ;
-	    rset [i] = i ;
-	}
+        for (i = 0 ; i < nrow ; i++)
+        {
+            rflag [i] = 1 ;
+            rset [i] = i ;
+        }
     }
 
     /* ---------------------------------------------------------------------- */
@@ -432,24 +432,24 @@ double lpdemo (cholmod_triplet *T)
 
     if (P != NULL && Pinv != NULL && Lperm != NULL)
     {
-	for (k = 0 ; k < nrow ; k++)
-	{
-	    P [k] = Lperm [k] ;
-	    Pinv [P [k]] = k ;
-	}
+        for (k = 0 ; k < nrow ; k++)
+        {
+            P [k] = Lperm [k] ;
+            Pinv [P [k]] = k ;
+        }
     }
     else
     {
-	P = CHOLMOD(free) (nrow, sizeof (Int), P, cm) ;
-	Pinv = CHOLMOD(free) (nrow, sizeof (Int), Pinv, cm) ;
+        P = CHOLMOD(free) (nrow, sizeof (Int), P, cm) ;
+        Pinv = CHOLMOD(free) (nrow, sizeof (Int), Pinv, cm) ;
     }
 
     if (cm->print > 1)
     {
-	k = cm->print ;
-	cm->print = 5 ;
-	CHOLMOD(print_common) ("cm for lpdemo", cm) ;
-	cm->print = k ;
+        k = cm->print ;
+        cm->print = 5 ;
+        CHOLMOD(print_common) ("cm for lpdemo", cm) ;
+        cm->print = k ;
     }
 
     /* ---------------------------------------------------------------------- */
@@ -488,7 +488,7 @@ double lpdemo (cholmod_triplet *T)
 
     /* Row = cholmod_row_subtree workspace (unsorted, packed, unsym, pattern) */
     Row = CHOLMOD(allocate_sparse) (nrow, 1, nrow, FALSE, TRUE, 0,
-	    CHOLMOD_PATTERN, cm) ;
+            CHOLMOD_PATTERN, cm) ;
 
     /* Compute the "static" etree; the etree of A*A' */
     StaticParent = CHOLMOD(malloc) (nrow, sizeof (Int), cm) ;
@@ -511,13 +511,13 @@ double lpdemo (cholmod_triplet *T)
 
     if (B != NULL && Pinv != NULL)
     {
-	b = B->x ;
-	for (i = 0 ; i < nrow ; i++)
-	{
-	    /* row i of the original B is row k of the permuted B */
-	    k = Pinv [i] ;
-	    b [k] = xrand (1.) ;				/* RAND */
-	}
+        b = B->x ;
+        for (i = 0 ; i < nrow ; i++)
+        {
+            /* row i of the original B is row k of the permuted B */
+            k = Pinv [i] ;
+            b [k] = xrand (1.) ;                                /* RAND */
+        }
     }
 
     /* ---------------------------------------------------------------------- */
@@ -551,253 +551,253 @@ double lpdemo (cholmod_triplet *T)
     /* ---------------------------------------------------------------------- */
 
     ok = (fset != NULL && fnot != NULL && fflag != NULL &&
-	  rset != NULL && rnot != NULL && rflag != NULL &&
-	  B != NULL && Y != NULL && X != NULL && Row != NULL && A != NULL &&
-	  AT != NULL && StaticParent != NULL && DeltaB != NULL && L != NULL &&
-	  L->xtype != CHOLMOD_PATTERN && !(L->is_ll) && !(L->is_super)) ;
+          rset != NULL && rnot != NULL && rflag != NULL &&
+          B != NULL && Y != NULL && X != NULL && Row != NULL && A != NULL &&
+          AT != NULL && StaticParent != NULL && DeltaB != NULL && L != NULL &&
+          L->xtype != CHOLMOD_PATTERN && !(L->is_ll) && !(L->is_super)) ;
 
     for (trial = 1 ; ok && trial < MAX (64, 2*ncol) ; trial++)
     {
-	/* select an operation at random */
-	op = nrand (6) ;					/* RAND */
+        /* select an operation at random */
+        op = nrand (6) ;                                        /* RAND */
 
-	Xx = X->x ;
-	Yx = Y->x ;
+        Xx = X->x ;
+        Yx = Y->x ;
 
-	switch (op)
-	{
+        switch (op)
+        {
 
-	    /* -------------------------------------------------------------- */
-	    case 0:	/* update */
-	    /* -------------------------------------------------------------- */
+            /* -------------------------------------------------------------- */
+            case 0:     /* update */
+            /* -------------------------------------------------------------- */
 
-		/* pick some columns at random, but not all columns */
-		rank = 1 + nrand (MAXCOLS+4) ;			/* RAND */
-		rank = MIN (rank, MAXCOLS) ;
+                /* pick some columns at random, but not all columns */
+                rank = 1 + nrand (MAXCOLS+4) ;                  /* RAND */
+                rank = MIN (rank, MAXCOLS) ;
 
-		rank = MIN (rank, ncol-fsize-1) ;
-		if (rank <= 0)
-		{
-		    continue ;
-		}
+                rank = MIN (rank, ncol-fsize-1) ;
+                if (rank <= 0)
+                {
+                    continue ;
+                }
 
-		/* remove the columns from fnot and add them to fset */
-		for (k = 0 ; k < rank ; k++)
-		{
-		    kk = nrand (ncol-fsize) ;			/* RAND */
-		    j = fnot [kk] ;
-		    fnot [kk] = fnot [ncol-fsize-1] ;
-		    fset [fsize++] = j ;
-		    OK (fsize < ncol) ;
-		    cols [k] = j ;
-		    fflag [j] = 1 ;
-		}
+                /* remove the columns from fnot and add them to fset */
+                for (k = 0 ; k < rank ; k++)
+                {
+                    kk = nrand (ncol-fsize) ;                   /* RAND */
+                    j = fnot [kk] ;
+                    fnot [kk] = fnot [ncol-fsize-1] ;
+                    fset [fsize++] = j ;
+                    OK (fsize < ncol) ;
+                    cols [k] = j ;
+                    fflag [j] = 1 ;
+                }
 
-		/* update L, and the solution to Lx=b+deltaB */
-		C = lp_prune (A, rflag, cols, rank) ;
-		ok = CHOLMOD(updown_solve) (TRUE, C, L, X, DeltaB, cm) ;
-		CHOLMOD(free_sparse) (&C, cm) ;
-		break ;
+                /* update L, and the solution to Lx=b+deltaB */
+                C = lp_prune (A, rflag, cols, rank) ;
+                ok = CHOLMOD(updown_solve) (TRUE, C, L, X, DeltaB, cm) ;
+                CHOLMOD(free_sparse) (&C, cm) ;
+                break ;
 
-	    /* -------------------------------------------------------------- */
-	    case 1:	/* downdate */
-	    /* -------------------------------------------------------------- */
+            /* -------------------------------------------------------------- */
+            case 1:     /* downdate */
+            /* -------------------------------------------------------------- */
 
-		/* pick some columns at random, but not all columns */
-		rank = 1 + nrand (MAXCOLS+4) ;			/* RAND */
-		rank = MIN (rank, MAXCOLS) ;
+                /* pick some columns at random, but not all columns */
+                rank = 1 + nrand (MAXCOLS+4) ;                  /* RAND */
+                rank = MIN (rank, MAXCOLS) ;
 
-		rank = MIN (rank, fsize-1) ;
-		if (rank <= 0)
-		{
-		    continue ;
-		}
+                rank = MIN (rank, fsize-1) ;
+                if (rank <= 0)
+                {
+                    continue ;
+                }
 
-		/* remove the columns from fset and add them to fnot */
-		for (k = 0 ; k < rank ; k++)
-		{
-		    kk = nrand (fsize) ;			/* RAND */
-		    j = fset [kk] ;
-		    fset [kk] = fset [fsize-1] ;
-		    fnot [ncol-fsize] = j ;
-		    fsize-- ;
-		    OK (fsize > 0) ;
-		    cols [k] = j ;
-		    fflag [j] = 0 ;
-		}
+                /* remove the columns from fset and add them to fnot */
+                for (k = 0 ; k < rank ; k++)
+                {
+                    kk = nrand (fsize) ;                        /* RAND */
+                    j = fset [kk] ;
+                    fset [kk] = fset [fsize-1] ;
+                    fnot [ncol-fsize] = j ;
+                    fsize-- ;
+                    OK (fsize > 0) ;
+                    cols [k] = j ;
+                    fflag [j] = 0 ;
+                }
 
-		/* downdate L, and the solution to Lx=b+deltaB */
-		C = lp_prune (A, rflag, cols, rank) ;
-		ok = CHOLMOD(updown_solve) (FALSE, C, L, X, DeltaB, cm) ;
-		CHOLMOD(free_sparse) (&C, cm) ;
-		break ;
+                /* downdate L, and the solution to Lx=b+deltaB */
+                C = lp_prune (A, rflag, cols, rank) ;
+                ok = CHOLMOD(updown_solve) (FALSE, C, L, X, DeltaB, cm) ;
+                CHOLMOD(free_sparse) (&C, cm) ;
+                break ;
 
-	    /* -------------------------------------------------------------- */
-	    case 2:	/* resymbol (no change to numerical values) */
-	    /* -------------------------------------------------------------- */
+            /* -------------------------------------------------------------- */
+            case 2:     /* resymbol (no change to numerical values) */
+            /* -------------------------------------------------------------- */
 
-		/* let resymbol handle the fset */
-		C = lp_prune (A, rflag, NULL, 0) ;
-		ok = CHOLMOD(resymbol_noperm) (C, fset, fsize, TRUE, L, cm) ;
-		CHOLMOD(free_sparse) (&C, cm) ;
-		break;
+                /* let resymbol handle the fset */
+                C = lp_prune (A, rflag, NULL, 0) ;
+                ok = CHOLMOD(resymbol_noperm) (C, fset, fsize, TRUE, L, cm) ;
+                CHOLMOD(free_sparse) (&C, cm) ;
+                break;
 
-	    /* -------------------------------------------------------------- */
-	    case 3:	/* add row */
-	    /* -------------------------------------------------------------- */
+            /* -------------------------------------------------------------- */
+            case 3:     /* add row */
+            /* -------------------------------------------------------------- */
 
-		/* remove a row from rnot and add to rset */
-		if (nrow == rsize)
-		{
-		    continue ;
-		}
-		kk = nrand (nrow-rsize) ;			/* RAND */
-		i = rnot [kk] ;
+                /* remove a row from rnot and add to rset */
+                if (nrow == rsize)
+                {
+                    continue ;
+                }
+                kk = nrand (nrow-rsize) ;                       /* RAND */
+                i = rnot [kk] ;
 
-		OK (rflag [i] == 0) ;
+                OK (rflag [i] == 0) ;
 
-		rnot [kk] = rnot [nrow-rsize-1] ;
-		rset [rsize++] = i ;
-		rflag [i] = 1 ;
+                rnot [kk] = rnot [nrow-rsize-1] ;
+                rset [rsize++] = i ;
+                rflag [i] = 1 ;
 
-		/* S = column i of beta*I + A(r,f)*A(r,f)' */
-		S = get_row (A, i, rflag, fset, fsize, beta) ;
-		ok = (S != NULL) ;
+                /* S = column i of beta*I + A(r,f)*A(r,f)' */
+                S = get_row (A, i, rflag, fset, fsize, beta) ;
+                ok = (S != NULL) ;
 
-		if (ok)
-		{
-		    /* pick a random right-hand-side for this new row */
-		    b [i] = 1 ; /* xrand (1) */			/* was RAND */
-		    bk [0] = b [i] ;
-		    bk [1] = 0 ;
-		    ok = CHOLMOD(rowadd_solve) (i, S, bk, L, X, DeltaB, cm) ;
-		}
+                if (ok)
+                {
+                    /* pick a random right-hand-side for this new row */
+                    b [i] = 1 ; /* xrand (1) */                 /* was RAND */
+                    bk [0] = b [i] ;
+                    bk [1] = 0 ;
+                    ok = CHOLMOD(rowadd_solve) (i, S, bk, L, X, DeltaB, cm) ;
+                }
 
-		CHOLMOD(free_sparse) (&S, cm) ;
-		break ;
+                CHOLMOD(free_sparse) (&S, cm) ;
+                break ;
 
-	    /* -------------------------------------------------------------- */
-	    case 4:	/* delete row */
-	    /* -------------------------------------------------------------- */
+            /* -------------------------------------------------------------- */
+            case 4:     /* delete row */
+            /* -------------------------------------------------------------- */
 
-		/* remove a row from rset and add to rnot */
-		if (rsize == 0)
-		{
-		    continue ;
-		}
-		kk = nrand (rsize) ;				/* RAND */
-		i = rset [kk] ;
+                /* remove a row from rset and add to rnot */
+                if (rsize == 0)
+                {
+                    continue ;
+                }
+                kk = nrand (rsize) ;                            /* RAND */
+                i = rset [kk] ;
 
-		OK (rflag [i] == 1) ;
-		rset [kk] = rset [rsize-1] ;
-		rnot [nrow-rsize] = i ;
-		rsize-- ;
+                OK (rflag [i] == 1) ;
+                rset [kk] = rset [rsize-1] ;
+                rnot [nrow-rsize] = i ;
+                rsize-- ;
 
-		/* S = column i of beta*I + A(r,f)*A(r,f)' */
-		S = get_row (A, i, rflag, fset, fsize, beta) ;
-		ok = (S != NULL) ;
+                /* S = column i of beta*I + A(r,f)*A(r,f)' */
+                S = get_row (A, i, rflag, fset, fsize, beta) ;
+                ok = (S != NULL) ;
 
-		if (ok)
-		{
-		    /* B = B - S * y(i) */
-		    Sp = S->p ;
-		    Si = S->i ;
-		    Sx = S->x ;
-		    for (p = 0 ; p < Sp [1] ; p++)
-		    {
-			b [Si [p]] -= Sx [p] * Yx [i] ;
-		    }
-		    /* B(i) = y(i) */
-		    b [i] = Yx [i] ;
+                if (ok)
+                {
+                    /* B = B - S * y(i) */
+                    Sp = S->p ;
+                    Si = S->i ;
+                    Sx = S->x ;
+                    for (p = 0 ; p < Sp [1] ; p++)
+                    {
+                        b [Si [p]] -= Sx [p] * Yx [i] ;
+                    }
+                    /* B(i) = y(i) */
+                    b [i] = Yx [i] ;
 
-		    yk [0] = Yx [i] ;
-		    yk [1] = 0 ;
+                    yk [0] = Yx [i] ;
+                    yk [1] = 0 ;
 
-		    /* pick a method arbitrarily */
-		    if (trial % 2)
-		    {
-			/* get upper bound nonzero pattern of L(i,0:i-1) */
-			CHOLMOD(row_subtree) (A, AT, i, StaticParent, Row, cm) ;
-			ok = CHOLMOD(rowdel_solve) (i, Row, yk, L, X, DeltaB,
-				cm) ;
-		    }
-		    else
-		    {
-			/* Look in all cols 0 to i-1 for entries in L(i,0:i-1).
-			 * This is more costly, but requires no knowledge of
-			 * an upper bound on the pattern of L. */
-			ok = CHOLMOD(rowdel_solve) (i, NULL, yk, L, X, DeltaB,
-				cm) ;
-		    }
+                    /* pick a method arbitrarily */
+                    if (trial % 2)
+                    {
+                        /* get upper bound nonzero pattern of L(i,0:i-1) */
+                        CHOLMOD(row_subtree) (A, AT, i, StaticParent, Row, cm) ;
+                        ok = CHOLMOD(rowdel_solve) (i, Row, yk, L, X, DeltaB,
+                                cm) ;
+                    }
+                    else
+                    {
+                        /* Look in all cols 0 to i-1 for entries in L(i,0:i-1).
+                         * This is more costly, but requires no knowledge of
+                         * an upper bound on the pattern of L. */
+                        ok = CHOLMOD(rowdel_solve) (i, NULL, yk, L, X, DeltaB,
+                                cm) ;
+                    }
 
-		    /* for testing only, to ensure cholmod_row_subtree worked */
-		    if (ok)
-		    {
-			rflag [i] = 0 ;
-			Lcheck (L, rflag) ;
-		    }
-		}
+                    /* for testing only, to ensure cholmod_row_subtree worked */
+                    if (ok)
+                    {
+                        rflag [i] = 0 ;
+                        Lcheck (L, rflag) ;
+                    }
+                }
 
-		if (ok)
-		{
-		    /* let resymbol handle the fset */
-		    C = lp_prune (A, rflag, NULL, 0) ;
-		    ok = CHOLMOD(resymbol_noperm) (C, fset, fsize, TRUE, L, cm) ;
-		    CHOLMOD(free_sparse) (&C, cm) ;
-		}
+                if (ok)
+                {
+                    /* let resymbol handle the fset */
+                    C = lp_prune (A, rflag, NULL, 0) ;
+                    ok = CHOLMOD(resymbol_noperm) (C, fset, fsize, TRUE, L, cm) ;
+                    CHOLMOD(free_sparse) (&C, cm) ;
+                }
 
-		CHOLMOD(free_sparse) (&S, cm) ;
-		break ;
+                CHOLMOD(free_sparse) (&S, cm) ;
+                break ;
 
-	    /* -------------------------------------------------------------- */
-	    case 5:	/* convert, just for testing */
-	    /* -------------------------------------------------------------- */
+            /* -------------------------------------------------------------- */
+            case 5:     /* convert, just for testing */
+            /* -------------------------------------------------------------- */
 
-		/* convert to LDL', optionally packed */
-		if (trial % 2)
-		{
-		    ok = CHOLMOD(change_factor) (CHOLMOD_REAL, FALSE, FALSE,
-			    TRUE, TRUE, L, cm) ;
-		}
-		else
-		{ 
-		    ok = CHOLMOD(change_factor) (CHOLMOD_REAL, FALSE, FALSE,
-			    FALSE, TRUE, L, cm) ;
-		}
-		break ;
+                /* convert to LDL', optionally packed */
+                if (trial % 2)
+                {
+                    ok = CHOLMOD(change_factor) (CHOLMOD_REAL, FALSE, FALSE,
+                            TRUE, TRUE, L, cm) ;
+                }
+                else
+                { 
+                    ok = CHOLMOD(change_factor) (CHOLMOD_REAL, FALSE, FALSE,
+                            FALSE, TRUE, L, cm) ;
+                }
+                break ;
 
-	}
+        }
 
-	if (ok)
-	{
+        if (ok)
+        {
 
-	    /* scale B and X if their norm is getting large */
-	    ynorm = CHOLMOD(norm_dense) (Y, 1, cm) ;
-	    bnorm = CHOLMOD(norm_dense) (B, 1, cm) ;
-	    xnorm = CHOLMOD(norm_dense) (X, 1, cm) ;
-	    norm = MAX (bnorm, xnorm) ;
-	    norm = MAX (norm, ynorm) ;
-	    if (norm > 1e10)
-	    {
-		for (i = 0 ; i < nrow ; i++)
-		{
-		    Xx [i] /= norm ;
-		    b  [i] /= norm ;
-		}
-	    }
+            /* scale B and X if their norm is getting large */
+            ynorm = CHOLMOD(norm_dense) (Y, 1, cm) ;
+            bnorm = CHOLMOD(norm_dense) (B, 1, cm) ;
+            xnorm = CHOLMOD(norm_dense) (X, 1, cm) ;
+            norm = MAX (bnorm, xnorm) ;
+            norm = MAX (norm, ynorm) ;
+            if (norm > 1e10)
+            {
+                for (i = 0 ; i < nrow ; i++)
+                {
+                    Xx [i] /= norm ;
+                    b  [i] /= norm ;
+                }
+            }
 
-	    CHOLMOD(free_dense) (&Y, cm) ;
-	    Y = CHOLMOD(solve) (CHOLMOD_DLt, L, X, cm) ;
+            CHOLMOD(free_dense) (&Y, cm) ;
+            Y = CHOLMOD(solve) (CHOLMOD_DLt, L, X, cm) ;
 
-	    r = lp_resid (A, rflag, fset, fsize, beta, Y, B) ;
-	    OK (!ISNAN (r)) ;
-	    MAXERR (maxerr, r, 1) ;
-	    if (r > 1e-6 && cm->print > 1)
-	    {
-		printf ("lp err %.1g operation: "ID" ok "ID"\n", r, op, ok) ;
-	    }
-	    ok = (Y != NULL) ;
-	}
+            r = lp_resid (A, rflag, fset, fsize, beta, Y, B) ;
+            OK (!ISNAN (r)) ;
+            MAXERR (maxerr, r, 1) ;
+            if (r > 1e-6 && cm->print > 1)
+            {
+                printf ("lp err %.1g operation: "ID" ok "ID"\n", r, op, ok) ;
+            }
+            ok = (Y != NULL) ;
+        }
     }
 
     CHOLMOD(free_dense) (&Y, cm) ;
@@ -812,35 +812,35 @@ double lpdemo (cholmod_triplet *T)
     CHOLMOD(print_factor) (L, "L final, for convert", cm) ;
     if (ok)
     {
-	switch (nrand (3))					/* RAND */
-	{
-	    /* pick one at random */
-	    case 0:
-	    {
-		ok = CHOLMOD(change_factor) (CHOLMOD_REAL, FALSE, FALSE, TRUE,
-			TRUE, L, cm) ;
-		Y = CHOLMOD(solve) (CHOLMOD_DLt, L, X, cm) ;
-		break ;
-	    }
-	    case 1:
-	    {
-		ok = CHOLMOD(change_factor) (CHOLMOD_REAL, FALSE, FALSE, FALSE,
-			TRUE, L, cm) ;
-		Y = CHOLMOD(solve) (CHOLMOD_DLt, L, X, cm) ;
-		break ;
-	    }
-	    case 2:
-	    {
-		ok = CHOLMOD(change_factor) (CHOLMOD_REAL, TRUE, FALSE, TRUE,
-			TRUE, L, cm) ;
-		Y = CHOLMOD(solve) (CHOLMOD_LDLt, L, B, cm) ;
-		break ;
-	    }
-	}
-	r = lp_resid (A, rflag, fset, fsize, beta, Y, B) ;
-	OK (!ISNAN (r)) ;
-	MAXERR (maxerr, r, 1) ;
-	CHOLMOD(print_factor) (L, "L after convert", cm) ;
+        switch (nrand (3))                                      /* RAND */
+        {
+            /* pick one at random */
+            case 0:
+            {
+                ok = CHOLMOD(change_factor) (CHOLMOD_REAL, FALSE, FALSE, TRUE,
+                        TRUE, L, cm) ;
+                Y = CHOLMOD(solve) (CHOLMOD_DLt, L, X, cm) ;
+                break ;
+            }
+            case 1:
+            {
+                ok = CHOLMOD(change_factor) (CHOLMOD_REAL, FALSE, FALSE, FALSE,
+                        TRUE, L, cm) ;
+                Y = CHOLMOD(solve) (CHOLMOD_DLt, L, X, cm) ;
+                break ;
+            }
+            case 2:
+            {
+                ok = CHOLMOD(change_factor) (CHOLMOD_REAL, TRUE, FALSE, TRUE,
+                        TRUE, L, cm) ;
+                Y = CHOLMOD(solve) (CHOLMOD_LDLt, L, B, cm) ;
+                break ;
+            }
+        }
+        r = lp_resid (A, rflag, fset, fsize, beta, Y, B) ;
+        OK (!ISNAN (r)) ;
+        MAXERR (maxerr, r, 1) ;
+        CHOLMOD(print_factor) (L, "L after convert", cm) ;
     }
 
     /* ---------------------------------------------------------------------- */
@@ -849,53 +849,53 @@ double lpdemo (cholmod_triplet *T)
 
     if (ok && fsize < ncol && nrow > 3)
     {
-	Int colmark [1] ;
+        Int colmark [1] ;
 
-	j = fnot [0] ;
-	fnot [0] = fnot [ncol-fsize-1] ;
-	fset [fsize++] = j ;
-	OK (fsize <= ncol) ;
-	cols [0] = j ;
-	fflag [j] = 1 ;
+        j = fnot [0] ;
+        fnot [0] = fnot [ncol-fsize-1] ;
+        fset [fsize++] = j ;
+        OK (fsize <= ncol) ;
+        cols [0] = j ;
+        fflag [j] = 1 ;
 
-	for (colmark [0] = 0 ; colmark [0] <= nrow ; colmark [0]++)
-	{
-	    cholmod_factor *L2 ;
-	    cholmod_dense *X2 ;
-	    double *X2x ;
-	    L2 = CHOLMOD(copy_factor) (L, cm) ;
-	    X2 = CHOLMOD(copy_dense) (X, cm) ;
-	    X2x = (X2 == NULL) ? NULL : X2->x ;
+        for (colmark [0] = 0 ; colmark [0] <= nrow ; colmark [0]++)
+        {
+            cholmod_factor *L2 ;
+            cholmod_dense *X2 ;
+            double *X2x ;
+            L2 = CHOLMOD(copy_factor) (L, cm) ;
+            X2 = CHOLMOD(copy_dense) (X, cm) ;
+            X2x = (X2 == NULL) ? NULL : X2->x ;
 
-	    /* fprintf (stderr, "check colmark "ID"\n", colmark [0]) ; */
-	    printf ("check cholmark "ID"\n", colmark [0]) ;
-	    /* colmark [0] = 3 ; */
+            /* fprintf (stderr, "check colmark "ID"\n", colmark [0]) ; */
+            printf ("check cholmark "ID"\n", colmark [0]) ;
+            /* colmark [0] = 3 ; */
 
-	    /* update L, and the solution to Lx=b+deltaB,
-	     * but only update solution in rows 0 to colmark[0] */
-	    C = lp_prune (A, rflag, cols, 1) ;
-	    ok = CHOLMOD(updown_mark) (TRUE, C, colmark, L2, X2, DeltaB, cm) ;
-	    CHOLMOD(free_sparse) (&C, cm) ;
+            /* update L, and the solution to Lx=b+deltaB,
+             * but only update solution in rows 0 to colmark[0] */
+            C = lp_prune (A, rflag, cols, 1) ;
+            ok = CHOLMOD(updown_mark) (TRUE, C, colmark, L2, X2, DeltaB, cm) ;
+            CHOLMOD(free_sparse) (&C, cm) ;
 
-	    /* compare with Lr=b+deltaB */
-	    R = CHOLMOD(solve) (CHOLMOD_L, L2, B, cm) ;
-	    r = -1 ;
-	    if (ok && R != NULL)
-	    {
-		double *Rx ;
-		Rx = R->x ;
-		r = 0 ;
-		for (i = 0 ; i < colmark [0] ; i++)
-		{
-		    r = MAX (r, fabs (X2x [i] - Rx [i])) ;
-		}
-		MAXERR (maxerr, r, 1) ;
-	    }
-	    printf ("check cholmark resid %6.2e\n", r) ;
-	    CHOLMOD(free_dense) (&R, cm) ;
-	    CHOLMOD(free_dense) (&X2, cm) ;
-	    CHOLMOD(free_factor) (&L2, cm) ;
-	}
+            /* compare with Lr=b+deltaB */
+            R = CHOLMOD(solve) (CHOLMOD_L, L2, B, cm) ;
+            r = -1 ;
+            if (ok && R != NULL)
+            {
+                double *Rx ;
+                Rx = R->x ;
+                r = 0 ;
+                for (i = 0 ; i < colmark [0] ; i++)
+                {
+                    r = MAX (r, fabs (X2x [i] - Rx [i])) ;
+                }
+                MAXERR (maxerr, r, 1) ;
+            }
+            printf ("check cholmark resid %6.2e\n", r) ;
+            CHOLMOD(free_dense) (&R, cm) ;
+            CHOLMOD(free_dense) (&X2, cm) ;
+            CHOLMOD(free_factor) (&L2, cm) ;
+        }
     }
 
     /* ---------------------------------------------------------------------- */

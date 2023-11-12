@@ -34,18 +34,18 @@ void ctest (cholmod_sparse *A)
 
     if (A == NULL)
     {
-	return ;
+        return ;
     }
 
     if (A->stype)
     {
-	A2 = CHOLMOD(copy) (A, 0, 0, cm) ;
-	B = A2 ;
+        A2 = CHOLMOD(copy) (A, 0, 0, cm) ;
+        B = A2 ;
     }
     else
     {
-	A2 = NULL ;
-	B = A ;
+        A2 = NULL ;
+        B = A ;
     }
 
     nrow = B->nrow ;
@@ -66,7 +66,7 @@ void ctest (cholmod_sparse *A)
 
     alen = COLAMD_recommended (B->nzmax, ncol, nrow) ;
     C = CHOLMOD(allocate_sparse) (ncol, nrow, alen, TRUE, TRUE, 0,
-	    CHOLMOD_PATTERN, cm) ;
+            CHOLMOD_PATTERN, cm) ;
     Cp = C->p ;
     Ci = C->i ;
 
@@ -124,15 +124,15 @@ void ctest (cholmod_sparse *A)
 
     if (ncol > 2 && nrow > 2)
     {
-	ok = CHOLMOD(transpose_unsym) (B, 0, NULL, NULL, 0, C, cm) ;
-	OK (ok) ;
-	if (Cp [1] - Cp [0] > 2)
-	{
-	    Ci [0] = Ci [1] ;
-	}
-	ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs2, stats) ;
-	COLAMD_report (stats) ;
-	OK (CHOLMOD(print_perm) (Cp, nrow, nrow, "colamd perm", cm)) ;
+        ok = CHOLMOD(transpose_unsym) (B, 0, NULL, NULL, 0, C, cm) ;
+        OK (ok) ;
+        if (Cp [1] - Cp [0] > 2)
+        {
+            Ci [0] = Ci [1] ;
+        }
+        ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs2, stats) ;
+        COLAMD_report (stats) ;
+        OK (CHOLMOD(print_perm) (Cp, nrow, nrow, "colamd perm", cm)) ;
     }
 
     /* ---------------------------------------------------------------------- */
@@ -141,136 +141,136 @@ void ctest (cholmod_sparse *A)
 
     if (nrow == ncol)
     {
-	Int n = nrow ;
+        Int n = nrow ;
 
-	BT = CHOLMOD(transpose) (B, 0, cm) ;		OKP(BT);
-	S = CHOLMOD(add) (B, BT, one, one, FALSE, FALSE, cm) ;
-	CHOLMOD(free_sparse) (&BT, cm) ;
-	Si = S->i ;
-	Sp = S->p ;
+        BT = CHOLMOD(transpose) (B, 0, cm) ;            OKP(BT);
+        S = CHOLMOD(add) (B, BT, one, one, FALSE, FALSE, cm) ;
+        CHOLMOD(free_sparse) (&BT, cm) ;
+        Si = S->i ;
+        Sp = S->p ;
 
         void * (*calloc_func) (size_t, size_t) ;
         void (*free_func) (void *) ;
         calloc_func = SuiteSparse_config_calloc_func_get ( ) ;
         free_func   = SuiteSparse_config_free_func_get ( ) ;
 
-	ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
+        ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-	OK (ok) ;
-	OK (CHOLMOD(print_perm) (P, n, n, "symamd perm", cm)) ;
-	SYMAMD_report (stats) ;
+        OK (ok) ;
+        OK (CHOLMOD(print_perm) (P, n, n, "symamd perm", cm)) ;
+        SYMAMD_report (stats) ;
 
-	/* ------------------------------------------------------------------ */
-	/* symamd errors */
-	/* ------------------------------------------------------------------ */
+        /* ------------------------------------------------------------------ */
+        /* symamd errors */
+        /* ------------------------------------------------------------------ */
 
-	test_memory_handler ( ) ;
+        test_memory_handler ( ) ;
         calloc_func = SuiteSparse_config_calloc_func_get ( ) ;
         free_func   = SuiteSparse_config_free_func_get ( ) ;
-	for (trial = 0 ; trial < 3 ; trial++)
-	{
-	    my_tries = trial ;
-	    ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
+        for (trial = 0 ; trial < 3 ; trial++)
+        {
+            my_tries = trial ;
+            ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-	    NOT (ok) ;
-	}
-	my_tries = 3 ;
-	ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
+            NOT (ok) ;
+        }
+        my_tries = 3 ;
+        ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-	OK (ok) ;
-	normal_memory_handler ( ) ;
+        OK (ok) ;
+        normal_memory_handler ( ) ;
         calloc_func = SuiteSparse_config_calloc_func_get ( ) ;
         free_func   = SuiteSparse_config_free_func_get ( ) ;
 
-	ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, NULL,
+        ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, NULL,
                 calloc_func,
                 free_func) ;
-		NOT (ok);
+                NOT (ok);
 
-	ok = SYMAMD_MAIN (n, NULL, Sp, P, NULL, stats,
+        ok = SYMAMD_MAIN (n, NULL, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-		NOT (ok);
-	SYMAMD_report (stats) ;
+                NOT (ok);
+        SYMAMD_report (stats) ;
 
-	ok = SYMAMD_MAIN (n, Si, NULL, P, NULL, stats,
+        ok = SYMAMD_MAIN (n, Si, NULL, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-		NOT (ok);
-	SYMAMD_report (stats) ;
+                NOT (ok);
+        SYMAMD_report (stats) ;
 
-	ok = SYMAMD_MAIN (-1, Si, Sp, P, NULL, stats,
+        ok = SYMAMD_MAIN (-1, Si, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-		NOT (ok);
-	SYMAMD_report (stats) ;
+                NOT (ok);
+        SYMAMD_report (stats) ;
 
-	p = Sp [n] ;
-	Sp [n] = -1 ;
-	ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
+        p = Sp [n] ;
+        Sp [n] = -1 ;
+        ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-		NOT (ok);
-	SYMAMD_report (stats) ;
-	Sp [n] = p ;
+                NOT (ok);
+        SYMAMD_report (stats) ;
+        Sp [n] = p ;
 
-	Sp [0] = -1 ;
-	ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
+        Sp [0] = -1 ;
+        ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-		NOT (ok);
-	SYMAMD_report (stats) ;
-	Sp [0] = 0 ;
+                NOT (ok);
+        SYMAMD_report (stats) ;
+        Sp [0] = 0 ;
 
-	if (n > 2 && Sp [n] > 3)
-	{
-	    p = Sp [1] ;
-	    Sp [1] = -1 ;
-	    ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
+        if (n > 2 && Sp [n] > 3)
+        {
+            p = Sp [1] ;
+            Sp [1] = -1 ;
+            ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-		NOT (ok);
-	    SYMAMD_report (stats) ;
-	    Sp [1] = p ;
+                NOT (ok);
+            SYMAMD_report (stats) ;
+            Sp [1] = p ;
 
-	    i = Si [0] ;
-	    Si [0] = -1 ;
-	    ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
+            i = Si [0] ;
+            Si [0] = -1 ;
+            ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-		NOT (ok);
-	    SYMAMD_report (stats) ;
-	    Si [0] = i ;
+                NOT (ok);
+            SYMAMD_report (stats) ;
+            Si [0] = i ;
 
-	    /* ok, but jumbled */
-	    i = Si [0] ;
-	    Si [0] = Si [1] ;
-	    Si [1] = i ;
-	    ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
+            /* ok, but jumbled */
+            i = Si [0] ;
+            Si [0] = Si [1] ;
+            Si [1] = i ;
+            ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-		OK (ok);
-	    SYMAMD_report (stats) ;
-	    OK (CHOLMOD(print_perm) (P, nrow, nrow, "symamd perm", cm)) ;
-	    i = Si [0] ;
-	    Si [0] = Si [1] ;
-	    Si [1] = i ;
+                OK (ok);
+            SYMAMD_report (stats) ;
+            OK (CHOLMOD(print_perm) (P, nrow, nrow, "symamd perm", cm)) ;
+            i = Si [0] ;
+            Si [0] = Si [1] ;
+            Si [1] = i ;
 
-	    test_memory_handler ( ) ;
+            test_memory_handler ( ) ;
             calloc_func = SuiteSparse_config_calloc_func_get ( ) ;
             free_func   = SuiteSparse_config_free_func_get ( ) ;
-	    ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
+            ok = SYMAMD_MAIN (n, Si, Sp, P, NULL, stats,
                 calloc_func,
                 free_func) ;
-		NOT (ok);
-	    SYMAMD_report (stats) ;
-	    normal_memory_handler ( ) ;
+                NOT (ok);
+            SYMAMD_report (stats) ;
+            normal_memory_handler ( ) ;
             calloc_func = SuiteSparse_config_calloc_func_get ( ) ;
             free_func   = SuiteSparse_config_free_func_get ( ) ;
-	}
+        }
     }
 
     /* ---------------------------------------------------------------------- */
@@ -278,31 +278,31 @@ void ctest (cholmod_sparse *A)
     /* ---------------------------------------------------------------------- */
 
     ok = CHOLMOD(transpose_unsym) (B, 0, NULL, NULL, 0, C, cm) ;   OK (ok) ;
-    ok = COLAMD_MAIN (ncol, nrow, 0, Ci, Cp, knobs, stats) ;		NOT (ok) ;
+    ok = COLAMD_MAIN (ncol, nrow, 0, Ci, Cp, knobs, stats) ;            NOT (ok) ;
     COLAMD_report (stats) ;
 
-    ok = COLAMD_MAIN (ncol, nrow, alen, NULL, Cp, knobs, stats);	NOT (ok) ;
+    ok = COLAMD_MAIN (ncol, nrow, alen, NULL, Cp, knobs, stats);        NOT (ok) ;
     COLAMD_report (stats) ;
 
-    ok = COLAMD_MAIN (ncol, nrow, alen, Ci, NULL, knobs, stats);	NOT (ok) ;
+    ok = COLAMD_MAIN (ncol, nrow, alen, Ci, NULL, knobs, stats);        NOT (ok) ;
     COLAMD_report (stats) ;
 
-    ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs, NULL) ;	NOT (ok) ;
+    ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs, NULL) ;  NOT (ok) ;
     COLAMD_report (stats) ;
 
-    ok = COLAMD_MAIN (-1, nrow, alen, Ci, Cp, knobs, stats) ;	NOT (ok) ;
+    ok = COLAMD_MAIN (-1, nrow, alen, Ci, Cp, knobs, stats) ;   NOT (ok) ;
     COLAMD_report (stats) ;
 
-    ok = COLAMD_MAIN (ncol, -1, alen, Ci, Cp, knobs, stats) ;	NOT (ok) ;
+    ok = COLAMD_MAIN (ncol, -1, alen, Ci, Cp, knobs, stats) ;   NOT (ok) ;
     COLAMD_report (stats) ;
 
     ok = CHOLMOD(transpose_unsym) (B, 0, NULL, NULL, 0, C, cm) ; OK (ok) ;
     Cp [nrow] = -1 ;
-    ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs, stats) ;	NOT (ok) ;
+    ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs, stats) ; NOT (ok) ;
     COLAMD_report (stats) ;
 
     Cp [0] = 1 ;
-    ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs, stats) ;	NOT (ok) ;
+    ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs, stats) ; NOT (ok) ;
     COLAMD_report (stats) ;
 
     ok = CHOLMOD(transpose_unsym) (B, 0, NULL, NULL, 0, C, cm) ;   OK (ok) ;
@@ -310,17 +310,17 @@ void ctest (cholmod_sparse *A)
     if (nrow > 0 && alen > 0 && Cp [1] > 0)
     {
 
-	p = Cp [1] ;
-	Cp [1] = -1 ;
-	ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs, stats) ;	    NOT(ok);
-	COLAMD_report (stats) ;
-	Cp [1] = p ;
+        p = Cp [1] ;
+        Cp [1] = -1 ;
+        ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs, stats) ;         NOT(ok);
+        COLAMD_report (stats) ;
+        Cp [1] = p ;
 
-	i = Ci [0] ;
-	Ci [0] = -1 ;
-	ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs, stats) ;	    NOT(ok);
-	COLAMD_report (stats) ;
-	Ci [0] = i ;
+        i = Ci [0] ;
+        Ci [0] = -1 ;
+        ok = COLAMD_MAIN (ncol, nrow, alen, Ci, Cp, knobs, stats) ;         NOT(ok);
+        COLAMD_report (stats) ;
+        Ci [0] = i ;
     }
 
     s = COLAMD_recommended (-1, 0, 0) ;

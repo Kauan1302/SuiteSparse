@@ -34,13 +34,13 @@ double aug (cholmod_sparse *A)
 
     if (A == NULL)
     {
-	ERROR (CHOLMOD_INVALID, "cm: no A for aug") ;
-	return (1) ;
+        ERROR (CHOLMOD_INVALID, "cm: no A for aug") ;
+        return (1) ;
     }
 
     if (A->xtype != CHOLMOD_REAL)
     {
-	return (0) ;
+        return (0) ;
     }
 
     /* ---------------------------------------------------------------------- */
@@ -61,7 +61,7 @@ double aug (cholmod_sparse *A)
     Alpha = CHOLMOD(eye) (1, 1, CHOLMOD_REAL, cm) ;
     if (Alpha != NULL)
     {
-	((double *) (Alpha->x)) [0] = anorm ;
+        ((double *) (Alpha->x)) [0] = anorm ;
     }
 
     CHOLMOD(print_dense) (M1, "MinusOne", cm) ;
@@ -80,17 +80,17 @@ double aug (cholmod_sparse *A)
     /* use one of two equivalent methods */
     if (nrow % 2)
     {
-	/* S = [[-In A'] ; [A alpha*Im]] */
-	A1 = CHOLMOD(horzcat) (In, At, TRUE, cm) ;
-	A2 = CHOLMOD(horzcat) (A,  Im, TRUE, cm) ;
-	S = CHOLMOD(vertcat) (A1, A2, TRUE, cm) ;
+        /* S = [[-In A'] ; [A alpha*Im]] */
+        A1 = CHOLMOD(horzcat) (In, At, TRUE, cm) ;
+        A2 = CHOLMOD(horzcat) (A,  Im, TRUE, cm) ;
+        S = CHOLMOD(vertcat) (A1, A2, TRUE, cm) ;
     }
     else
     {
-	/* S = [[-In ; A] [A' ; alpha*Im]] */
-	A1 = CHOLMOD(vertcat) (In, A, TRUE, cm) ;
-	A2 = CHOLMOD(vertcat) (At, Im, TRUE, cm) ;
-	S = CHOLMOD(horzcat) (A1, A2, TRUE, cm) ;
+        /* S = [[-In ; A] [A' ; alpha*Im]] */
+        A1 = CHOLMOD(vertcat) (In, A, TRUE, cm) ;
+        A2 = CHOLMOD(vertcat) (At, Im, TRUE, cm) ;
+        S = CHOLMOD(horzcat) (A1, A2, TRUE, cm) ;
     }
 
     CHOLMOD(free_sparse) (&Im, cm) ;
@@ -114,26 +114,26 @@ double aug (cholmod_sparse *A)
     d2 = 0 ;
     if (B != NULL)
     {
-	nrhs = B->ncol ;
-	d = B->d ;
-	b = B->x ;
-	Baug = CHOLMOD(zeros) (nrow+ncol, nrhs, CHOLMOD_REAL, cm) ;
-	if (Baug != NULL)
-	{
-	    d2 = Baug->d ;
-	    baug = Baug->x ;
-	    for (j = 0 ; j < nrhs ; j++)
-	    {
-		for (i = 0 ; i < nrow ; i++)
-		{
-		    baug [(i+ncol)+j*d2] = b [i+j*d] ;
-		}
-	    }
-	}
+        nrhs = B->ncol ;
+        d = B->d ;
+        b = B->x ;
+        Baug = CHOLMOD(zeros) (nrow+ncol, nrhs, CHOLMOD_REAL, cm) ;
+        if (Baug != NULL)
+        {
+            d2 = Baug->d ;
+            baug = Baug->x ;
+            for (j = 0 ; j < nrhs ; j++)
+            {
+                for (i = 0 ; i < nrow ; i++)
+                {
+                    baug [(i+ncol)+j*d2] = b [i+j*d] ;
+                }
+            }
+        }
     }
     else
     {
-	Baug = NULL ;
+        Baug = NULL ;
     }
 
     /* ---------------------------------------------------------------------- */
@@ -167,19 +167,19 @@ double aug (cholmod_sparse *A)
 
     if (X == NULL)
     {
-	X2 = NULL ;
+        X2 = NULL ;
     }
     else
     {
-	X2 = &X2mat ;
-	X2->nrow = nrow ; 
-	X2->ncol = nrhs ; 
-	X2->nzmax = X->nzmax ;
-	X2->d = X->d ;
-	X2->x = ((double *) X->x) + ncol ;
-	X2->z = NULL ;
-	X2->xtype = X->xtype ;
-	X2->dtype = X->dtype ;
+        X2 = &X2mat ;
+        X2->nrow = nrow ; 
+        X2->ncol = nrhs ; 
+        X2->nzmax = X->nzmax ;
+        X2->d = X->d ;
+        X2->x = ((double *) X->x) + ncol ;
+        X2->z = NULL ;
+        X2->xtype = X->xtype ;
+        X2->dtype = X->dtype ;
     }
 
     CHOLMOD(print_dense) (X, "X", cm) ;
@@ -202,16 +202,16 @@ double aug (cholmod_sparse *A)
 
     if (R != NULL && W2 != NULL && X != NULL)
     {
-	w = W2->x ;
-	rx = R->x ;
-	x = X2->x ;
-	for (j = 0 ; j < nrhs ; j++)
-	{
-	    for (i = 0 ; i < nrow ; i++)
-	    {
-		rx [i+j*nrow] = anorm * x [i+j*d2] + w [i+j*nrow] - b [i+j*d] ;
-	    }
-	}
+        w = W2->x ;
+        rx = R->x ;
+        x = X2->x ;
+        for (j = 0 ; j < nrhs ; j++)
+        {
+            for (i = 0 ; i < nrow ; i++)
+            {
+                rx [i+j*nrow] = anorm * x [i+j*d2] + w [i+j*nrow] - b [i+j*d] ;
+            }
+        }
     }
 
     r = CHOLMOD(norm_dense) (R, 1, cm) ;

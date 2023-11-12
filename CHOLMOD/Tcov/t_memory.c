@@ -34,13 +34,13 @@ void *my_malloc2 (size_t size)
     void *p ;
     if (my_tries == 0)
     {
-	/* pretend to fail */
-	// printf ("(my_malloc2 pretend to fail)\n") ;
-	return (NULL) ;
+        /* pretend to fail */
+        // printf ("(my_malloc2 pretend to fail)\n") ;
+        return (NULL) ;
     }
     if (my_tries > 0)
     {
-	my_tries-- ;
+        my_tries-- ;
     }
     p = malloc (size) ;
     /* printf ("p %p\n", p) ; */
@@ -57,13 +57,13 @@ void *my_calloc2 (size_t n, size_t size)
     void *p ;
     if (my_tries == 0)
     {
-	/* pretend to fail */
-	// printf ("(my_calloc2 pretend to fail)\n") ;
-	return (NULL) ;
+        /* pretend to fail */
+        // printf ("(my_calloc2 pretend to fail)\n") ;
+        return (NULL) ;
     }
     if (my_tries > 0)
     {
-	my_tries-- ;
+        my_tries-- ;
     }
     p = calloc (n, size) ;
     /* printf ("p %p\n", p) ; */
@@ -80,13 +80,13 @@ void *my_realloc2 (void *p, size_t size)
     void *p2 ;
     if (my_tries == 0)
     {
-	/* pretend to fail */
-	// printf ("(my_realloc2 pretend to fail)\n") ;
-	return (NULL) ;
+        /* pretend to fail */
+        // printf ("(my_realloc2 pretend to fail)\n") ;
+        return (NULL) ;
     }
     if (my_tries > 0)
     {
-	my_tries-- ;
+        my_tries-- ;
     }
     p2 = realloc (p, size) ;
     /* printf ("p2 %p\n", p2) ; */
@@ -170,24 +170,24 @@ void memory_tests (cholmod_triplet *T)
     my_tries = -1 ;
     for (trial = 0 ; my_tries <= 0 ; trial++)
     {
-	cm->print = 0 ;
-	fflush (stdout) ;
-	my_tries = trial ;
-	A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
-	my_srand (trial+1) ;					/* RAND reset */
-	err = raw_factor (A, FALSE) ;				/* RAND */
-	CHOLMOD(free_sparse) (&A, cm) ;
-	OK (CHOLMOD(print_common) ("cm", cm)) ;
-	CHOLMOD(free_work) (cm) ;
-	OK (count == cm->malloc_count) ;
-	OK (inuse == cm->memory_inuse) ;
+        cm->print = 0 ;
+        fflush (stdout) ;
+        my_tries = trial ;
+        A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
+        my_srand (trial+1) ;                                    /* RAND reset */
+        err = raw_factor (A, FALSE) ;                           /* RAND */
+        CHOLMOD(free_sparse) (&A, cm) ;
+        OK (CHOLMOD(print_common) ("cm", cm)) ;
+        CHOLMOD(free_work) (cm) ;
+        OK (count == cm->malloc_count) ;
+        OK (inuse == cm->memory_inuse) ;
     }
     CHOLMOD(free_work) (cm) ;
     printf ("memory test: fac error %.1g trials "ID"\n", err, trial) ;
     printf ("initial count: "ID" final count "ID"\n",
-	    (Int) count, (Int) cm->malloc_count) ;
+            (Int) count, (Int) cm->malloc_count) ;
     printf ("initial inuse: "ID" final inuse "ID"\n",
-	    (Int) inuse, (Int) cm->memory_inuse) ;
+            (Int) inuse, (Int) cm->memory_inuse) ;
     OK (count == cm->malloc_count) ;
     OK (inuse == cm->memory_inuse) ;
 
@@ -200,24 +200,24 @@ void memory_tests (cholmod_triplet *T)
     my_tries = -1 ;
     for (trial = 0 ; my_tries <= 0 ; trial++)
     {
-	cm->print = 0 ;
-	fflush (stdout) ;
-	my_tries = trial ;
-	A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
-	my_srand (trial+1) ;					/* RAND reset */
-	err = raw_factor2 (A, 0., 0) ;				/* RAND */
-	CHOLMOD(free_sparse) (&A, cm) ;
-	OK (CHOLMOD(print_common) ("cm", cm)) ;
-	CHOLMOD(free_work) (cm) ;
-	OK (count == cm->malloc_count) ;
-	OK (inuse == cm->memory_inuse) ;
+        cm->print = 0 ;
+        fflush (stdout) ;
+        my_tries = trial ;
+        A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
+        my_srand (trial+1) ;                                    /* RAND reset */
+        err = raw_factor2 (A, 0., 0) ;                          /* RAND */
+        CHOLMOD(free_sparse) (&A, cm) ;
+        OK (CHOLMOD(print_common) ("cm", cm)) ;
+        CHOLMOD(free_work) (cm) ;
+        OK (count == cm->malloc_count) ;
+        OK (inuse == cm->memory_inuse) ;
     }
     CHOLMOD(free_work) (cm) ;
     printf ("memory test: fac error %.1g trials "ID"\n", err, trial) ;
     printf ("initial count: "ID" final count "ID"\n",
-	    (Int) count, (Int) cm->malloc_count) ;
+            (Int) count, (Int) cm->malloc_count) ;
     printf ("initial inuse: "ID" final inuse "ID"\n",
-	    (Int) inuse, (Int) cm->memory_inuse) ;
+            (Int) inuse, (Int) cm->memory_inuse) ;
     OK (count == cm->malloc_count) ;
     OK (inuse == cm->memory_inuse) ;
 
@@ -230,23 +230,23 @@ void memory_tests (cholmod_triplet *T)
     my_tries = -1 ;
     for (trial = 0 ; my_tries <= 0 ; trial++)
     {
-	cm->print = 0 ;
-	fflush (stdout) ;
-	my_tries = trial ;
-	A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
-	err = aug (A) ;				/* no random number use */
-	CHOLMOD(free_sparse) (&A, cm) ;
-	OK (CHOLMOD(print_common) ("cm", cm)) ;
-	CHOLMOD(free_work) (cm) ;
-	OK (count == cm->malloc_count) ;
-	OK (inuse == cm->memory_inuse) ;
+        cm->print = 0 ;
+        fflush (stdout) ;
+        my_tries = trial ;
+        A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
+        err = aug (A) ;                         /* no random number use */
+        CHOLMOD(free_sparse) (&A, cm) ;
+        OK (CHOLMOD(print_common) ("cm", cm)) ;
+        CHOLMOD(free_work) (cm) ;
+        OK (count == cm->malloc_count) ;
+        OK (inuse == cm->memory_inuse) ;
     }
     CHOLMOD(free_work) (cm) ;
     printf ("memory test: aug error %.1g trials "ID"\n", err, trial) ;
     printf ("initial count: "ID" final count "ID"\n",
-	    (Int) count, (Int) cm->malloc_count) ;
+            (Int) count, (Int) cm->malloc_count) ;
     printf ("initial inuse: "ID" final inuse "ID"\n",
-	    (Int) inuse, (Int) cm->memory_inuse) ;
+            (Int) inuse, (Int) cm->memory_inuse) ;
     OK (count == cm->malloc_count) ;
     OK (inuse == cm->memory_inuse) ;
 
@@ -259,24 +259,24 @@ void memory_tests (cholmod_triplet *T)
     my_tries = -1 ;
     for (trial = 0 ; my_tries <= 0 ; trial++)
     {
-	cm->print = 0 ;
-	fflush (stdout) ;
-	my_tries = trial ;
-	A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
-	my_srand (trial+1) ;					/* RAND reset */
-	err = test_ops (A) ;					/* RAND */
-	CHOLMOD(free_sparse) (&A, cm) ;
-	OK (CHOLMOD(print_common) ("cm", cm)) ;
-	CHOLMOD(free_work) (cm) ;
-	printf ("inuse "ID" "ID"\n", (Int) inuse, (Int) (cm->memory_inuse)) ;
-	OK (count == cm->malloc_count) ;
-	OK (inuse == cm->memory_inuse) ;
+        cm->print = 0 ;
+        fflush (stdout) ;
+        my_tries = trial ;
+        A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
+        my_srand (trial+1) ;                                    /* RAND reset */
+        err = test_ops (A) ;                                    /* RAND */
+        CHOLMOD(free_sparse) (&A, cm) ;
+        OK (CHOLMOD(print_common) ("cm", cm)) ;
+        CHOLMOD(free_work) (cm) ;
+        printf ("inuse "ID" "ID"\n", (Int) inuse, (Int) (cm->memory_inuse)) ;
+        OK (count == cm->malloc_count) ;
+        OK (inuse == cm->memory_inuse) ;
     }
     printf ("memory test: testops error %.1g trials "ID"\n", err, trial) ;
     printf ("initial count: "ID" final count "ID"\n",
-	    (Int) count, (Int) cm->malloc_count) ;
+            (Int) count, (Int) cm->malloc_count) ;
     printf ("initial inuse: "ID" final inuse "ID"\n",
-	    (Int) inuse, (Int) cm->memory_inuse) ;
+            (Int) inuse, (Int) cm->memory_inuse) ;
     OK (count == cm->malloc_count) ;
     OK (inuse == cm->memory_inuse) ;
 
@@ -286,29 +286,29 @@ void memory_tests (cholmod_triplet *T)
 
     if (T == NULL || T->nrow != T->ncol)
     {
-	printf ("==================================== lpdemo memory test\n") ;
-	count = cm->malloc_count ;
-	my_tries = -1 ;
-	for (trial = 0 ; my_tries <= 0 ; trial++)
-	{
-	    cm->print = 0 ;
-	    fflush (stdout) ;
-	    my_tries = trial ;
-	    my_srand (trial+1) ;				/* RAND reset */
-	    err = lpdemo (T) ;					/* RAND */
-	    OK (CHOLMOD(print_common) ("cm", cm)) ;
-	    CHOLMOD(free_work) (cm) ;
-	    OK (count == cm->malloc_count) ;
-	    OK (inuse == cm->memory_inuse) ;
-	}
-	CHOLMOD(free_work) (cm) ;
-	printf ("memory test: lpdemo error %.1g trials "ID"\n", err, trial) ;
-	printf ("initial count: "ID" final count "ID"\n",
-	    (Int) count, (Int) cm->malloc_count) ;
-	printf ("initial inuse: "ID" final inuse "ID"\n",
-	    (Int) inuse, (Int) cm->memory_inuse) ;
-	OK (count == cm->malloc_count) ;
-	OK (inuse == cm->memory_inuse) ;
+        printf ("==================================== lpdemo memory test\n") ;
+        count = cm->malloc_count ;
+        my_tries = -1 ;
+        for (trial = 0 ; my_tries <= 0 ; trial++)
+        {
+            cm->print = 0 ;
+            fflush (stdout) ;
+            my_tries = trial ;
+            my_srand (trial+1) ;                                /* RAND reset */
+            err = lpdemo (T) ;                                  /* RAND */
+            OK (CHOLMOD(print_common) ("cm", cm)) ;
+            CHOLMOD(free_work) (cm) ;
+            OK (count == cm->malloc_count) ;
+            OK (inuse == cm->memory_inuse) ;
+        }
+        CHOLMOD(free_work) (cm) ;
+        printf ("memory test: lpdemo error %.1g trials "ID"\n", err, trial) ;
+        printf ("initial count: "ID" final count "ID"\n",
+            (Int) count, (Int) cm->malloc_count) ;
+        printf ("initial inuse: "ID" final inuse "ID"\n",
+            (Int) inuse, (Int) cm->memory_inuse) ;
+        OK (count == cm->malloc_count) ;
+        OK (inuse == cm->memory_inuse) ;
     }
 
     /* ---------------------------------------------------------------------- */
@@ -320,28 +320,28 @@ void memory_tests (cholmod_triplet *T)
     my_tries = -1 ;
     for (trial = 0 ; my_tries <= 0 ; trial++)
     {
-	CHOLMOD(defaults) (cm) ; cm->useGPU = 0 ;
-	cm->supernodal = CHOLMOD_SUPERNODAL ;
-	cm->metis_memory = 2.0 ;
-	cm->nmethods = 4 ;
-	cm->print = 0 ;
-	fflush (stdout) ;
-	my_tries = trial ;
-	A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
-	my_srand (trial+1) ;					/* RAND reset */
-	err = solve (A) ;					/* RAND */
-	CHOLMOD(free_sparse) (&A, cm) ;
-	OK (CHOLMOD(print_common) ("cm", cm)) ;
-	CHOLMOD(free_work) (cm) ;
-	OK (count == cm->malloc_count) ;
-	OK (inuse == cm->memory_inuse) ;
+        CHOLMOD(defaults) (cm) ; cm->useGPU = 0 ;
+        cm->supernodal = CHOLMOD_SUPERNODAL ;
+        cm->metis_memory = 2.0 ;
+        cm->nmethods = 4 ;
+        cm->print = 0 ;
+        fflush (stdout) ;
+        my_tries = trial ;
+        A = CHOLMOD(triplet_to_sparse) (T, 0, cm) ;
+        my_srand (trial+1) ;                                    /* RAND reset */
+        err = solve (A) ;                                       /* RAND */
+        CHOLMOD(free_sparse) (&A, cm) ;
+        OK (CHOLMOD(print_common) ("cm", cm)) ;
+        CHOLMOD(free_work) (cm) ;
+        OK (count == cm->malloc_count) ;
+        OK (inuse == cm->memory_inuse) ;
     }
     CHOLMOD(free_work) (cm) ;
     printf ("memory test: solve error %.1g trials "ID"\n", err, trial) ;
     printf ("initial count: "ID" final count "ID"\n",
-	    (Int) count, (Int) cm->malloc_count) ;
+            (Int) count, (Int) cm->malloc_count) ;
     printf ("initial inuse: "ID" final inuse "ID"\n",
-	    (Int) inuse, (Int) cm->memory_inuse) ;
+            (Int) inuse, (Int) cm->memory_inuse) ;
     OK (count == cm->malloc_count) ;
     OK (inuse == cm->memory_inuse) ;
     cm->supernodal = CHOLMOD_AUTO ;
