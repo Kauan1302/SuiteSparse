@@ -37,12 +37,8 @@ mpq_t *spex_create_mpq_array
         if (SPEX_mpq_init(x[i]) != SPEX_OK)
         {
             // Out of memory
-            SPEX_MPQ_SET_NULL(x[i]);
-            for (int64_t j = 0; j < i; j++)
-            {
-                SPEX_MPQ_CLEAR( x[j]);
-            }
-            SPEX_FREE(x);
+            SPEX_mpq_set_null (x[i]);
+            spex_free_mpq_array (&x, n) ;
             return NULL;
         }
     }
