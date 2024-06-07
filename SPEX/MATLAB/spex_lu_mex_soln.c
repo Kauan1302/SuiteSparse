@@ -175,3 +175,4 @@ void mexFunction
 // when using clang inside MATLAB, it seems to require a "_main" symbol.
 int main (void) { return (0) ; }
 #endif
+
