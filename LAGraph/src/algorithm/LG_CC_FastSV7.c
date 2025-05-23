@@ -54,17 +54,9 @@
 #define LG_FREE_ALL ;
 #include "LG_internal.h"
 
-#define USING_GRAPHBLAS_V10 0
-#if LAGRAPH_SUITESPARSE
-    #if GxB_IMPLEMENTATION >= GxB_VERSION (10,0,0)
-        #undef  USING_GRAPHBLAS_V10
-        #define USING_GRAPHBLAS_V10 1
-    #endif
-#endif
-
 double timings [16] ;
 
-#if USING_GRAPHBLAS_V10
+#if LG_SUITESPARSE_GRAPHBLAS_V10
 
 //==============================================================================
 // fastsv: find the components of a graph
@@ -256,7 +248,7 @@ int LG_CC_FastSV7           // SuiteSparse:GraphBLAS method, with GraphBLAS v10
 )
 {
 
-#if USING_GRAPHBLAS_V10
+#if LG_SUITESPARSE_GRAPHBLAS_V10
 
     //--------------------------------------------------------------------------
     // check inputs
